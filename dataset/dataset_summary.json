@@ -1,0 +1,203 @@
+{
+  "total_candidates": 8662,
+  "total_unique_saved": 6508,
+  "duplicates_removed": 2154,
+  "corrupt_or_too_small_skipped": 0,
+  "by_source": {
+    "whxoperator/nailongnaiwa": 399,
+    "shkj250/nailong_dataset": 1987,
+    "CristinXie/NaiwaOrNailong-dataset": 7,
+    "fisher-byte/NaiwaHub:originals": 2360,
+    "fisher-byte/NaiwaHub:restored": 228,
+    "lin-alg/NaiLoong": 1527
+  },
+  "by_class": [
+    {
+      "class_id": 0,
+      "class_name": "naiwa",
+      "cn_name": "奶蛙",
+      "count": 4253
+    },
+    {
+      "class_id": 1,
+      "class_name": "nailong",
+      "cn_name": "奶龙",
+      "count": 841
+    },
+    {
+      "class_id": 2,
+      "class_name": "non_target",
+      "cn_name": "非奶龙异物(负样本)",
+      "count": 773
+    },
+    {
+      "class_id": 3,
+      "class_name": "naidan",
+      "cn_name": "奶蛋",
+      "count": 265
+    },
+    {
+      "class_id": 4,
+      "class_name": "naishu",
+      "cn_name": "奶鼠",
+      "count": 113
+    },
+    {
+      "class_id": 5,
+      "class_name": "naidou",
+      "cn_name": "奶豆",
+      "count": 31
+    },
+    {
+      "class_id": 6,
+      "class_name": "little_naiwa",
+      "cn_name": "小奶蛙",
+      "count": 26
+    },
+    {
+      "class_id": 7,
+      "class_name": "nai_emblem",
+      "cn_name": "奶校徽",
+      "count": 21
+    },
+    {
+      "class_id": 8,
+      "class_name": "dounai",
+      "cn_name": "豆奶",
+      "count": 10
+    },
+    {
+      "class_id": 9,
+      "class_name": "niulai",
+      "cn_name": "牛来",
+      "count": 10
+    },
+    {
+      "class_id": 10,
+      "class_name": "feidudu",
+      "cn_name": "肥嘟嘟",
+      "count": 7
+    },
+    {
+      "class_id": 11,
+      "class_name": "naigou",
+      "cn_name": "奶狗",
+      "count": 7
+    },
+    {
+      "class_id": 12,
+      "class_name": "naiji",
+      "cn_name": "奶鸡",
+      "count": 3
+    },
+    {
+      "class_id": 13,
+      "class_name": "naitu",
+      "cn_name": "奶兔",
+      "count": 2
+    },
+    {
+      "class_id": 14,
+      "class_name": "naiyu",
+      "cn_name": "奶鱼",
+      "count": 2
+    },
+    {
+      "class_id": 15,
+      "class_name": "naicha",
+      "cn_name": "奶茶",
+      "count": 1
+    },
+    {
+      "class_id": 16,
+      "class_name": "naimao",
+      "cn_name": "奶猫",
+      "count": 1
+    },
+    {
+      "class_id": 17,
+      "class_name": "naishi",
+      "cn_name": "奶屎",
+      "count": 1
+    },
+    {
+      "class_id": 18,
+      "class_name": "others_unclassified",
+      "cn_name": "其他奶家人",
+      "count": 141
+    }
+  ],
+  "gif_extra_frames_added_to_train": {
+    "naidan": 29,
+    "naishu": 61
+  },
+  "splits": {
+    "splits_core4": {
+      "nailong": {
+        "train_orig": 589,
+        "train_gif_extra": 0,
+        "train_total": 589,
+        "val": 126,
+        "test": 126
+      },
+      "naiwa": {
+        "train_orig": 2977,
+        "train_gif_extra": 0,
+        "train_total": 2977,
+        "val": 638,
+        "test": 638
+      },
+      "naidan": {
+        "train_orig": 185,
+        "train_gif_extra": 29,
+        "train_total": 214,
+        "val": 40,
+        "test": 40
+      },
+      "naishu": {
+        "train_orig": 79,
+        "train_gif_extra": 61,
+        "train_total": 140,
+        "val": 17,
+        "test": 17
+      }
+    },
+    "splits_core5": {
+      "nailong": {
+        "train_orig": 589,
+        "train_gif_extra": 0,
+        "train_total": 589,
+        "val": 126,
+        "test": 126
+      },
+      "naiwa": {
+        "train_orig": 2977,
+        "train_gif_extra": 0,
+        "train_total": 2977,
+        "val": 638,
+        "test": 638
+      },
+      "naidan": {
+        "train_orig": 185,
+        "train_gif_extra": 29,
+        "train_total": 214,
+        "val": 40,
+        "test": 40
+      },
+      "naishu": {
+        "train_orig": 79,
+        "train_gif_extra": 61,
+        "train_total": 140,
+        "val": 17,
+        "test": 17
+      },
+      "non_target": {
+        "train_orig": 541,
+        "train_gif_extra": 0,
+        "train_total": 541,
+        "val": 116,
+        "test": 116
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+ORGANIZATION_BLOCK MAIN:OB1
+TITLE=Shipping and dispatch
+BEGIN
+Network 1
+// Local master enable
+LD I0.0
+AN I0.1
+A I0.2
+= M0.0
+Network 2
+// Link supervision
+LDN I0.2
+= Q0.7
+Network 3
+// Dock 1 belt
+LD M0.0
+A V30.0
+A V30.1
+A V30.2
+AN V30.3
+AN V30.4
+A V30.5
+= Q0.0
+Network 4
+// Dock 1 transfer
+LD M0.0
+A V30.0
+A V30.1
+A V30.2
+A V30.3
+AN V30.4
+A V30.5
+= Q0.1
+Network 5
+// Dock 1 leave
+LD M0.0
+A V30.0
+A V30.4
+AN V30.1
+AN V30.5
+= Q0.2
+Network 6
+// Dock 1 mismatch
+LD V30.1
+AN V30.2
+= M1.0
+Network 7
+// Dock 2 belt
+LD M0.0
+A V31.0
+A V31.1
+A V31.2
+AN V31.3
+AN V31.4
+A V31.5
+= Q0.3
+Network 8
+// Dock 2 transfer
+LD M0.0
+A V31.0
+A V31.1
+A V31.2
+A V31.3
+AN V31.4
+A V31.5
+= Q0.4
+Network 9
+// Dock 2 leave
+LD M0.0
+A V31.0
+A V31.4
+AN V31.1
+AN V31.5
+= Q0.5
+Network 10
+// Dock 2 mismatch
+LD V31.1
+AN V31.2
+= M1.1
+Network 11
+// Mismatch
+LD M1.0
+O M1.1
+= Q0.6
+Network 12
+// Permit transfer for vehicle 1
+LD M0.0
+A V34.0
+A V35.0
+= M8.0
+Network 13
+// Permit transfer for vehicle 2
+LD M0.0
+A V34.1
+A V35.1
+= M8.1
+Network 14
+// Permit transfer for vehicle 3
+LD M0.0
+A V34.2
+A V35.2
+= M8.2
+Network 15
+// Permit transfer for vehicle 4
+LD M0.0
+A V34.3
+A V35.3
+= M8.3
+Network 16
+// Permit transfer for vehicle 5
+LD M0.0
+A V34.4
+A V35.4
+= M8.4
+END_ORGANIZATION_BLOCK

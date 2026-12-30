@@ -1,0 +1,9 @@
+non_target_0444
+score[0]=-21755
+score[1]=-33076
+score[2]=-13840
+score[3]=-11569
+score[4]=66242
+inverse=3
+PASS RGB565 top=4 margin=77811 code=4 reject=0 time_ns=13176160
+D:\FPGA_PLC_SmartSorting\fpga\tb\tb_rgb565_sorting.sv:44: $finish called at 13176160000 (1ps)

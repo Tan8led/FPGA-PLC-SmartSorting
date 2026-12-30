@@ -1,0 +1,182 @@
+BTN_START	I0.0	Auto start, rising edge
+BTN_STOP	I0.1	Stop, shared in manual and auto
+BTN_ESTOP	I0.2	Simulated E-stop, active high
+BTN_RESET	I0.3	Reset and confirm bin change
+SENSOR_PHOTO	I0.4	Infeed photoeye, start tracking
+FPGA_CODE_B0	I0.5	Class bit 0, LSB
+FPGA_CODE_B1	I0.6	Class bit 1
+FPGA_CODE_B2	I0.7	Class bit 2
+FPGA_VALID	I1.0	One pulse each for code and complement
+FPGA_HEARTBEAT	I1.1	Heartbeat, half-cycle 500 ms
+SW_MANUAL	I1.2	Manual mode select
+BTN_MAN_TEST	I1.3	Hold to jog, release to stop
+CONVEYOR_MOTOR	Q0.0	Conveyor
+CYL_1_NAILONG	Q0.1	S1 pusher - Nailong
+CYL_2_NAIWA	Q0.2	S2 pusher - Naiwa
+CYL_3_NAIDAN	Q0.3	S3 pusher - Naidan
+CYL_4_NAISHU	Q0.4	S4 pusher - Naishu
+CYL_5_REJECT	Q0.5	S5 pusher - Reject / manual review
+LAMP_RUN	Q0.6	Run indicator
+ALARM_FAULT	Q0.7	Alarm indicator and purge request
+SYS_RUN	M0.0	Running
+SORT_ACTIVE	M0.1	Receiving frame
+FAULT_LATCH	M0.2	Latched alarm
+FPGA_OFFLINE	M0.3	Heartbeat timeout
+BIN_FULL	M0.4	Any bin full
+AUTO_EN	M0.5	Auto enabled
+MAN_EN	M0.6	Manual enabled
+CLASS_LOCK	M0.7	Code latched
+AUTO_CYL1	M1.0	Auto eject 1
+AUTO_CYL2	M1.1	Auto eject 2
+AUTO_CYL3	M1.2	Auto eject 3
+AUTO_CYL4	M1.3	Auto eject 4
+AUTO_CYL5	M1.4	Auto eject 5
+MAN_CYL1	M2.0	Manual jog 1
+MAN_CYL2	M2.1	Manual jog 2
+MAN_CYL3	M2.2	Manual jog 3
+MAN_CYL4	M2.3	Manual jog 4
+MAN_CYL5	M2.4	Manual jog 5
+START_EDGE	M3.0	Start edge
+RESET_EDGE	M3.1	Reset edge
+PHOTO_EDGE	M3.2	Photoeye edge
+VALID_EDGE	M3.3	Vision edge
+JOG_EDGE	M3.4	Jog edge
+RESET_OK	M3.5	Fault reset enabled
+TRACK_FAULT	M3.6	Tracking fault latched
+START_OK	M3.7	Start permissive
+RUN_REQ	M4.0	Run request
+TAKE_RESULT	M4.1	First code buffer
+MOVE_OK	M4.2	Count enable
+PREV_VALID	M5.0	Previous valid level
+CLEAR_C0	M5.1	Confirm S1 bin change
+CLEAR_C1	M5.2	Confirm S2 bin change
+CLEAR_C2	M5.3	Confirm S3 bin change
+CLEAR_C3	M5.4	Confirm S4 bin change
+CLEAR_C4	M5.5	Confirm S5 bin change
+LATCHED_CLASS	VB10	Part code 0 to 4, 255 invalid
+TMR_TRACK	T37	Receive timer, limit 0.8 s
+TMR_HB_HI	T38	Heartbeat stuck high 3 s
+TMR_HB_LO	T39	Heartbeat stuck low 3 s
+CNT_LANE1	C0	Nailong count, preset VW90
+CNT_LANE2	C1	Naiwa count, preset VW90
+CNT_LANE3	C2	Naidan count, preset VW90
+CNT_LANE4	C3	Naishu count, preset VW90
+CNT_REJECT	C4	Inspection count, preset VW92
+PURGE_SEEN	M4.3	Purge code received 110
+PURGE_CODE	M4.5	Reserved code 110 or 111
+HB_RISE	M6.0	Heartbeat rising edge
+HB_FALL	M6.1	Heartbeat falling edge
+HB_EDGE	M6.2	Heartbeat transition
+HB_GOOD	M6.3	Valid half-cycle
+HB_BAD	M6.4	Invalid half-cycle
+PURGE_ACK	T40	Purge complete 111 Stable 300 ms
+PHOTO_LONG	T41	Photoeye high 600 ms
+VALID_LONG	T42	Valid high 500 ms
+HB_SPAN	T43	Heartbeat half-cycle timer
+HB_RATE	T44	Heartbeat fault duration 3 s
+HB_STABLE	C5	Three valid heartbeat intervals
+RX_INVERSE	M7.0	Await complement
+VALID_FALL	M7.1	Valid falling edge
+FRAME_OK	M7.2	Dual pulse verified
+TWO_HIGHS	M7.3	High for two scans
+RX_DATA	MB8	Raw 3-bit code
+RX_INV	MB9	3-bit complement
+CANDIDATE	VB11	Pending code, ejection inhibited
+HIGH_MIN	T33	High pulse timer, 10 ms units
+GAP_MIN	T34	Inter-pulse timer, 10 ms units
+JOG_LANE	VB12	Manual station select, 255 invalid
+LINK_LOST	V13.0	Simulated link loss, 1 link down
+BELT_PAUSE	V13.1	Pause
+ENC_DELTA	VW20	Distance per scan 0.1 mm
+RX_DIST	VW30	Distance during reception
+ENTRY_PITCH	VW32	Infeed spacing
+RX_DEST	VW34	Target position
+BIN_PV	VW90	Product capacity
+REVIEW_PV	VW92	Inspection capacity
+STALL	T45	Jam 600 ms
+LINE_BUSY	M14.0	Parts in transit
+FEED_OK	M14.1	Feed permit
+NO_SLOT	M14.2	unassigned
+CYCLING	M14.3	Cylinder busy
+SPACE_OK	M14.4	Free slot
+ALL_HOME	M14.5	All retracted
+CAP_HOLD	M14.6	Capacity reserved
+OUT_1	V22.0	S1 Extended
+HOME_1	V23.0	S1 Home
+RETURN_1	M11.0	S1 Retracting
+DONE_1	M15.0	S1 Completion edge
+LIMIT_1	M16.0	S1 Fully reserved
+BOOK_1	VW100	S1 Committed count
+EXT_TO_1	T46	S1 Extension timeout
+RET_TO_1	T51	S1 Retraction timeout
+OUT_2	V22.1	S2 Extended
+HOME_2	V23.1	S2 Home
+RETURN_2	M11.1	S2 Retracting
+DONE_2	M15.1	S2 Completion edge
+LIMIT_2	M16.1	S2 Fully reserved
+BOOK_2	VW102	S2 Committed count
+EXT_TO_2	T47	S2 Extension timeout
+RET_TO_2	T52	S2 Retraction timeout
+OUT_3	V22.2	S3 Extended
+HOME_3	V23.2	S3 Home
+RETURN_3	M11.2	S3 Retracting
+DONE_3	M15.2	S3 Completion edge
+LIMIT_3	M16.2	S3 Fully reserved
+BOOK_3	VW104	S3 Committed count
+EXT_TO_3	T48	S3 Extension timeout
+RET_TO_3	T53	S3 Retraction timeout
+OUT_4	V22.3	S4 Extended
+HOME_4	V23.3	S4 Home
+RETURN_4	M11.3	S4 Retracting
+DONE_4	M15.3	S4 Completion edge
+LIMIT_4	M16.3	S4 Fully reserved
+BOOK_4	VW106	S4 Committed count
+EXT_TO_4	T49	S4 Extension timeout
+RET_TO_4	T54	S4 Retraction timeout
+OUT_5	V22.4	S5 Extended
+HOME_5	V23.4	S5 Home
+RETURN_5	M11.4	S5 Retracting
+DONE_5	M15.4	S5 Completion edge
+LIMIT_5	M16.4	S5 Fully reserved
+BOOK_5	VW108	S5 Committed count
+EXT_TO_5	T50	S5 Extension timeout
+RET_TO_5	T55	S5 Retraction timeout
+ALLOC_1	M10.0	Slot 1 assignment
+USED_1	M12.0	Slot 1 occupied
+HIT_1	M13.0	Slot 1 at station
+LANE_1	VB40	Slot 1 station code
+POS_1	VW50	Slot 1 Position
+DEST_1	VW70	Slot 1 Target
+ALLOC_2	M10.1	Slot 2 assignment
+USED_2	M12.1	Slot 2 occupied
+HIT_2	M13.1	Slot 2 at station
+LANE_2	VB41	Slot 2 station code
+POS_2	VW52	Slot 2 Position
+DEST_2	VW72	Slot 2 Target
+ALLOC_3	M10.2	Slot 3 assignment
+USED_3	M12.2	Slot 3 occupied
+HIT_3	M13.2	Slot 3 at station
+LANE_3	VB42	Slot 3 station code
+POS_3	VW54	Slot 3 Position
+DEST_3	VW74	Slot 3 Target
+ALLOC_4	M10.3	Slot 4 assignment
+USED_4	M12.3	Slot 4 occupied
+HIT_4	M13.3	Slot 4 at station
+LANE_4	VB43	Slot 4 station code
+POS_4	VW56	Slot 4 Position
+DEST_4	VW76	Slot 4 Target
+ALLOC_5	M10.4	Slot 5 assignment
+USED_5	M12.4	Slot 5 occupied
+HIT_5	M13.4	Slot 5 at station
+LANE_5	VB44	Slot 5 station code
+POS_5	VW58	Slot 5 Position
+DEST_5	VW78	Slot 5 Target
+ALLOC_6	M10.5	Slot 6 assignment
+USED_6	M12.5	Slot 6 occupied
+HIT_6	M13.5	Slot 6 at station
+LANE_6	VB45	Slot 6 station code
+POS_6	VW60	Slot 6 Position
+DEST_6	VW80	Slot 6 Target
+QC_ENABLE	V13.2	Inspection interlock enable
+QC_HOLD	M17.0	Inhibit feed and drain
+QC_RUN	VW110	Consecutive inspections

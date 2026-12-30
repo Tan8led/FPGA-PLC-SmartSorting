@@ -1,0 +1,60 @@
+nailong_0590
+score[0]=140506
+score[1]=-56976
+score[2]=-33113
+score[3]=-27913
+score[4]=-23663
+inverse=7
+PASS RGB565 top=0 margin=164169 code=0 reject=0 time_ns=13176160
+D:\FPGA_PLC_SmartSorting\fpga\tb\tb_rgb565_sorting.sv:44: $finish called at 13176160000 (1ps)
+
+naiwa_1101
+score[0]=-45591
+score[1]=79092
+score[2]=-35520
+score[3]=-31872
+score[4]=-33762
+inverse=6
+PASS RGB565 top=1 margin=110964 code=1 reject=0 time_ns=13176160
+D:\FPGA_PLC_SmartSorting\fpga\tb\tb_rgb565_sorting.sv:44: $finish called at 13176160000 (1ps)
+
+naidan_0095
+score[0]=-37617
+score[1]=-21848
+score[2]=137955
+score[3]=-32448
+score[4]=-14656
+inverse=5
+PASS RGB565 top=2 margin=152611 code=2 reject=0 time_ns=13176160
+D:\FPGA_PLC_SmartSorting\fpga\tb\tb_rgb565_sorting.sv:44: $finish called at 13176160000 (1ps)
+
+naishu_0039
+score[0]=-26398
+score[1]=-32916
+score[2]=-27104
+score[3]=202497
+score[4]=-17243
+inverse=4
+PASS RGB565 top=3 margin=219740 code=3 reject=0 time_ns=13176160
+D:\FPGA_PLC_SmartSorting\fpga\tb\tb_rgb565_sorting.sv:44: $finish called at 13176160000 (1ps)
+
+non_target_0444
+score[0]=-21755
+score[1]=-33076
+score[2]=-13840
+score[3]=-11569
+score[4]=66242
+inverse=3
+PASS RGB565 top=4 margin=77811 code=4 reject=0 time_ns=13176160
+D:\FPGA_PLC_SmartSorting\fpga\tb\tb_rgb565_sorting.sv:44: $finish called at 13176160000 (1ps)
+
+nailong_0514
+score[0]=-736
+score[1]=8110
+score[2]=-12803
+score[3]=-10099
+score[4]=-1919
+inverse=3
+PASS RGB565 top=1 margin=8846 code=4 reject=1 time_ns=13176160
+D:\FPGA_PLC_SmartSorting\fpga\tb\tb_rgb565_sorting.sv:44: $finish called at 13176160000 (1ps)
+6/6 frames, 30/30 scores, 6/6 decisions PASS

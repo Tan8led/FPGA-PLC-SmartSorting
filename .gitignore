@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# Runtime simulation outputs, IPC workspaces, databases, and logs
+runtime/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+xelab.pb
+.Xil/
+
+# Vivado generated build/simulation caches
+fpga/vivado/*/*.cache/
+fpga/vivado/*/*.hw/
+fpga/vivado/*/*.ip_user_files/
+fpga/vivado/*/*.runs/
+fpga/vivado/*/*.sim/
+*.jou
+*.str
+*.wdb
+*.vcd
+*.vvp
+
+# Raw upstream datasets and redundant full-resolution image copies
+raw_sources/
+dataset/all_by_class/
+dataset/splits_core4/
+dataset/splits_core5/
+dataset/splits_10cls/train/
+dataset/splits_10cls/val/
+
+# Local third-party binaries and OS files
+tools/
+.DS_Store
+Thumbs.db

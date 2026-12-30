@@ -1,0 +1,54 @@
+AUTO_OK	I0.0	Run permit
+ESTOP	I0.1	E-Stop
+LINK_OK	I0.2	Link healthy
+ENABLE	M0.0	Cell enabled
+LINK_ALM	Q0.7	Link down
+JOB	V30.0	Job request
+XY_OK	V30.1	Travel and lift in position
+Z_OUT	V30.2	Fork extended
+Z_HOME	V30.3	Fork home
+LOADED	V30.4	Load present
+FREE	V30.5	Destination free
+FAULT	V30.6	Drive fault
+SOURCE	V30.7	Source ready
+SEEK_PICK	M1.0	Travel to pickup
+FORK_IN	M1.1	Extend to pick
+RETRACT	M1.2	Retract loaded
+SEEK_PUT	M1.3	Travel to drop-off
+FORK_OUT	M1.4	Extend to place
+HOME	M1.5	Retract empty
+XY_GO	Q0.0	Position
+Z_PLUS	Q0.1	Extend fork
+Z_MINUS	Q0.2	Retract fork
+PICK	Q0.3	Pick
+PUT	Q0.4	Place
+DONE	Q0.5	Completion pulse
+TRIP	Q0.6	Fault
+MOTION	M0.1	Motion enabled
+CYCLE	M0.2	Job in progress
+REQ_1	V34.0	Transfer request
+OK_1	V35.0	Source verified or destination free
+GRANT_1	M8.0	Transfer acknowledgment
+REQ_2	V34.1	Transfer request
+OK_2	V35.1	Source verified or destination free
+GRANT_2	M8.1	Transfer acknowledgment
+REQ_3	V34.2	Transfer request
+OK_3	V35.2	Source verified or destination free
+GRANT_3	M8.2	Transfer acknowledgment
+REQ_4	V34.3	Transfer request
+OK_4	V35.3	Source verified or destination free
+GRANT_4	M8.3	Transfer acknowledgment
+REQ_5	V34.4	Transfer request
+OK_5	V35.4	Source verified or destination free
+GRANT_5	M8.4	Transfer acknowledgment
+LOW	V36.0	Raw stock below 30 boxes
+CRITICAL	V36.1	Raw stock below 10 boxes
+SUPPLY	V36.2	Supply truck docked
+SPACE	V36.3	Unloading bay clear
+ORDERED	V36.4	Supply in transit
+MATERIAL	V36.5	Raw stock available
+DEMAND	V36.6	Hopper demand
+CALL_TRUCK	M3.0	Request supply
+UNLOAD	M3.1	Unload permit
+LOW_ALARM	M3.2	Low stock warning
+EXTRACT	M3.3	Retrieval permit

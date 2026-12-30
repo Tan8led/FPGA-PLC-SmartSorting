@@ -1,0 +1,122 @@
+[
+  {
+    "class_id": 0,
+    "class_name": "nailong",
+    "cn_name": "奶龙",
+    "plc_output": "Q0.1",
+    "sample_id": "nailong_0590",
+    "image_rel_path": "splits_10cls/test/nailong/nailong_0590.jpg",
+    "frame_mem": "frame_cls0_nailong.mem",
+    "expected_pred": 0,
+    "expected_margin": 164169,
+    "expected_plc_code": 0,
+    "low_conf_rejected": false,
+    "expected_scores": [
+      140506,
+      -56976,
+      -33113,
+      -27913,
+      -23663
+    ]
+  },
+  {
+    "class_id": 1,
+    "class_name": "naiwa",
+    "cn_name": "奶蛙",
+    "plc_output": "Q0.2",
+    "sample_id": "naiwa_1101",
+    "image_rel_path": "splits_10cls/test/naiwa/naiwa_1101.jpg",
+    "frame_mem": "frame_cls1_naiwa.mem",
+    "expected_pred": 1,
+    "expected_margin": 110964,
+    "expected_plc_code": 1,
+    "low_conf_rejected": false,
+    "expected_scores": [
+      -45591,
+      79092,
+      -35520,
+      -31872,
+      -33762
+    ]
+  },
+  {
+    "class_id": 2,
+    "class_name": "naidan",
+    "cn_name": "奶蛋",
+    "plc_output": "Q0.3",
+    "sample_id": "naidan_0095",
+    "image_rel_path": "splits_10cls/test/naidan/naidan_0095.jpg",
+    "frame_mem": "frame_cls2_naidan.mem",
+    "expected_pred": 2,
+    "expected_margin": 152611,
+    "expected_plc_code": 2,
+    "low_conf_rejected": false,
+    "expected_scores": [
+      -37617,
+      -21848,
+      137955,
+      -32448,
+      -14656
+    ]
+  },
+  {
+    "class_id": 3,
+    "class_name": "naishu",
+    "cn_name": "奶鼠",
+    "plc_output": "Q0.4",
+    "sample_id": "naishu_0039",
+    "image_rel_path": "splits_10cls/test/naishu/naishu_0039.jpg",
+    "frame_mem": "frame_cls3_naishu.mem",
+    "expected_pred": 3,
+    "expected_margin": 219740,
+    "expected_plc_code": 3,
+    "low_conf_rejected": false,
+    "expected_scores": [
+      -26398,
+      -32916,
+      -27104,
+      202497,
+      -17243
+    ]
+  },
+  {
+    "class_id": 4,
+    "class_name": "non_target",
+    "cn_name": "非奶龙异物",
+    "plc_output": "Q0.5",
+    "sample_id": "non_target_0444",
+    "image_rel_path": "splits_10cls/test/non_target/non_target_0444.jpg",
+    "frame_mem": "frame_cls4_non_target.mem",
+    "expected_pred": 4,
+    "expected_margin": 77811,
+    "expected_plc_code": 4,
+    "low_conf_rejected": false,
+    "expected_scores": [
+      -21755,
+      -33076,
+      -13840,
+      -11569,
+      66242
+    ]
+  },
+  {
+    "class_id": 0,
+    "class_name": "low_conf_demo",
+    "cn_name": "低置信模糊样本(触发拒识)",
+    "plc_output": "Q0.5",
+    "sample_id": "nailong_0514",
+    "image_rel_path": "splits_10cls/test/nailong/nailong_0514.jpg",
+    "frame_mem": "frame_low_conf_reject.mem",
+    "expected_pred": 1,
+    "expected_margin": 8846,
+    "expected_plc_code": 4,
+    "low_conf_rejected": true,
+    "expected_scores": [
+      -736,
+      8110,
+      -12803,
+      -10099,
+      -1919
+    ]
+  }
+]

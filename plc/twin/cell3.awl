@@ -1,0 +1,185 @@
+ORGANIZATION_BLOCK MAIN:OB1
+TITLE=Stacker crane sequence
+BEGIN
+Network 1
+// Local master enable
+LD I0.0
+AN I0.1
+A I0.2
+= M0.0
+Network 2
+// Link supervision
+LDN I0.2
+= Q0.7
+Network 3
+// Position switch contradiction or fault
+LD V30.2
+A V30.3
+O V30.6
+= Q0.6
+Network 4
+// Motion permissive
+LD M0.0
+AN Q0.6
+= M0.1
+Network 5
+// Initialize sequence
+LD SM0.1
+R M1.0, 6
+Network 6
+// Finish after empty fork is home
+LD M0.1
+A M1.5
+A V30.3
+AN V30.4
+= Q0.5
+Network 7
+// Release job
+LD Q0.5
+R M1.5, 1
+Network 8
+// Advance from FORK_OUT
+LD M0.1
+A M1.4
+A V30.2
+AN V30.4
+S M1.5, 1
+Network 9
+// End FORK_OUT
+LD M1.5
+R M1.4, 1
+Network 10
+// Advance from SEEK_PUT
+LD M0.1
+A M1.3
+A V30.1
+A V30.3
+A V30.5
+S M1.4, 1
+Network 11
+// End SEEK_PUT
+LD M1.4
+R M1.3, 1
+Network 12
+// Advance from RETRACT
+LD M0.1
+A M1.2
+A V30.3
+A V30.4
+S M1.3, 1
+Network 13
+// End RETRACT
+LD M1.3
+R M1.2, 1
+Network 14
+// Advance from FORK_IN
+LD M0.1
+A M1.1
+A V30.2
+A V30.4
+S M1.2, 1
+Network 15
+// End FORK_IN
+LD M1.2
+R M1.1, 1
+Network 16
+// Advance from SEEK_PICK
+LD M0.1
+A M1.0
+A V30.1
+A V30.3
+A V30.7
+S M1.1, 1
+Network 17
+// End SEEK_PICK
+LD M1.1
+R M1.0, 1
+Network 18
+// Any step in progress
+LD M1.0
+O M1.1
+O M1.2
+O M1.3
+O M1.4
+O M1.5
+= M0.2
+Network 19
+// Accept new task only at idle
+LD M0.1
+AN M0.2
+AN Q0.5
+A V30.0
+A V30.3
+AN V30.4
+A V30.7
+S M1.0, 1
+Network 20
+// No XY motion while fork extended
+LD M1.0
+O M1.3
+A V30.3
+A M0.1
+AN V30.1
+= Q0.0
+Network 21
+// Extend fork only in position
+LD M1.1
+O M1.4
+A M0.1
+A V30.1
+AN V30.2
+= Q0.1
+Network 22
+// Withdraw
+LD M1.2
+O M1.5
+A M0.1
+AN V30.3
+= Q0.2
+Network 23
+// Collect cargo
+LD M1.1
+A V30.2
+A V30.7
+A M0.1
+AN V30.4
+= Q0.3
+Network 24
+// Deposit cargo
+LD M1.4
+A V30.2
+A V30.5
+A M0.1
+A V30.4
+= Q0.4
+Network 25
+// Permit transfer for vehicle 1
+LD M0.1
+A V34.0
+A V35.0
+= M8.0
+Network 26
+// Permit transfer for vehicle 2
+LD M0.1
+A V34.1
+A V35.1
+= M8.1
+Network 27
+// Permit transfer for vehicle 3
+LD M0.1
+A V34.2
+A V35.2
+= M8.2
+Network 28
+// Permit transfer for vehicle 4
+LD M0.1
+A V34.3
+A V35.3
+= M8.3
+Network 29
+// Permit transfer for vehicle 5
+LD M0.1
+A V34.4
+A V35.4
+= M8.4
+END_ORGANIZATION_BLOCK

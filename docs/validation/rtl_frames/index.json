@@ -1,0 +1,45 @@
+{
+  "rtl": "3ad9c6d6bd4c1dc5cf37d3ec9499bae4d0887898cddfd94adbc47e921d840040",
+  "frames": {
+    "cf004590a98f0ab2cacdc1e98f692aca15955e68575d07092a8c80b3a244ab14": {
+      "log": "nailong_0716.txt",
+      "sha256": "7a06d8cac8d8602a1b5fe1d5f435ee342590d32af0f0fde5f492ecd126c3cc0d",
+      "rel_path": "splits_10cls/test/nailong/nailong_0716.jpg"
+    },
+    "214cce78a1d1d421bc3c44c8a08b6d2e81ec360f6decdf067410221184eadcf7": {
+      "log": "nailong_0514.txt",
+      "sha256": "edf599234d5527dd811fe298cb8a694372383820183039865d63600ef6602eaa",
+      "rel_path": "splits_10cls/test/nailong/nailong_0514.jpg"
+    },
+    "5138d6f97f41b7d742770bd79ff768b0d3e2ae1c1106af15fea81678d77e1975": {
+      "log": "nailong_0590.txt",
+      "sha256": "9bd87f78b90afecc6f35441bb08829cd29e84dc2a52c85b7f22a7cc00515a431",
+      "rel_path": "splits_10cls/test/nailong/nailong_0590.jpg"
+    },
+    "9bc016d5d133886f713c09f0978df005c42ae439fc28d7c1a607bbe834bc5e56": {
+      "log": "naiwa_1101.txt",
+      "sha256": "2897e5b7b14b70562d3167c09998f35132601fd50ac3d0d33b1a71ad725b46e1",
+      "rel_path": "splits_10cls/test/naiwa/naiwa_1101.jpg"
+    },
+    "3a94f465ef6bd9abce8271b96ca7bb2db01c62e110fd80a35caaa9d8e564dcae": {
+      "log": "naidan_0095.txt",
+      "sha256": "8ee41c78f6d679d7b9e9b234ed98985d4f2c639f0f2c185916176a5f0b0d899d",
+      "rel_path": "splits_10cls/test/naidan/naidan_0095.jpg"
+    },
+    "75eaf3fd898a3d8c56df12aff763af07c76b091770ec15e039b9c8f72acf1c62": {
+      "log": "naishu_0039.txt",
+      "sha256": "5e771822a7df1a98b31beec4c61b878fbd1e2f55d42cdaefd707592b81f9459d",
+      "rel_path": "splits_10cls/test/naishu/naishu_0039.jpg"
+    },
+    "87778b17bc1f52d405509c2081a0eaa9497e26bc8308a1d90cbfeb8a4e74863f": {
+      "log": "non_target_0140.txt",
+      "sha256": "5f70d6f4d532a9b8e006ea60a74818087b5a1a781ee14c679bc12e0674209319",
+      "rel_path": "splits_10cls/test/non_target/non_target_0140.jpg"
+    },
+    "6656e7dab9a758de7654638cddd3fc30dcf2d1e9a2242640cb179f8671bebfa5": {
+      "log": "non_target_0444.txt",
+      "sha256": "95316072057211b4928288144cffbf333725d8bb9e749c708e0d311855a2869b",
+      "rel_path": "splits_10cls/test/non_target/non_target_0444.jpg"
+    }
+  }
+}

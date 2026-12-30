@@ -1,0 +1,35 @@
+AUTO_OK	I0.0	Run permit
+ESTOP	I0.1	E-Stop
+LINK_OK	I0.2	Link healthy
+ENABLE	M0.0	Cell enabled
+LINK_ALM	Q0.7	Link down
+D1_DOCK	V30.0	Truck docked
+D1_BOX	V30.1	Box on conveyor
+D1_MATCH	V30.2	Load verified
+D1_AT_END	V30.3	End photoeye
+D1_FULL	V30.4	Load complete
+D1_RESERVED	V30.5	Reserved
+D1_BELT	Q0.0	Conveying
+D1_LOAD	Q0.1	Loading
+D1_DEPART	Q0.2	Depart
+BAD_1	M1.0	Wrong load inhibited
+D2_DOCK	V31.0	Truck docked
+D2_BOX	V31.1	Box on conveyor
+D2_MATCH	V31.2	Load verified
+D2_AT_END	V31.3	End photoeye
+D2_FULL	V31.4	Load complete
+D2_RESERVED	V31.5	Reserved
+D2_BELT	Q0.3	Conveying
+D2_LOAD	Q0.4	Loading
+D2_DEPART	Q0.5	Depart
+BAD_2	M1.1	Wrong load inhibited
+MISMATCH	Q0.6	Load mismatch
+REQ_1	V34.0	Transfer request
+OK_1	V35.0	Source verified or destination free
+GRANT_1	M8.0	Transfer acknowledgment
+REQ_2	V34.1	Transfer request
+OK_2	V35.1	Source verified or destination free
+GRANT_2	M8.1	Transfer acknowledgment
+REQ_3	V34.2	Transfer request
+OK_3	V35.2	Source verified or destination free
+GRANT_3	M8.2	Transfer acknowledgment

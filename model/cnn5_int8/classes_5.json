@@ -1,0 +1,42 @@
+[
+  {
+    "class_id": 0,
+    "class_name": "nailong",
+    "cn_name": "奶龙",
+    "plc_output": "Q0.1",
+    "plc_lane": "lane1_nailong",
+    "station_name": "1号工位-奶龙"
+  },
+  {
+    "class_id": 1,
+    "class_name": "naiwa",
+    "cn_name": "奶蛙",
+    "plc_output": "Q0.2",
+    "plc_lane": "lane2_naiwa",
+    "station_name": "2号工位-奶蛙"
+  },
+  {
+    "class_id": 2,
+    "class_name": "naidan",
+    "cn_name": "奶蛋",
+    "plc_output": "Q0.3",
+    "plc_lane": "lane3_naidan",
+    "station_name": "3号工位-奶蛋"
+  },
+  {
+    "class_id": 3,
+    "class_name": "naishu",
+    "cn_name": "奶鼠",
+    "plc_output": "Q0.4",
+    "plc_lane": "lane4_naishu",
+    "station_name": "4号工位-奶鼠"
+  },
+  {
+    "class_id": 4,
+    "class_name": "non_target",
+    "cn_name": "非奶龙异物",
+    "plc_output": "Q0.5",
+    "plc_lane": "lane5_reject_review",
+    "station_name": "5号工位-异物剔除及低置信度人工复检"
+  }
+]

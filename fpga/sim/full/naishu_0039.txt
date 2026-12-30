@@ -1,0 +1,9 @@
+naishu_0039
+score[0]=-26398
+score[1]=-32916
+score[2]=-27104
+score[3]=202497
+score[4]=-17243
+inverse=4
+PASS RGB565 top=3 margin=219740 code=3 reject=0 time_ns=13176160
+D:\FPGA_PLC_SmartSorting\fpga\tb\tb_rgb565_sorting.sv:44: $finish called at 13176160000 (1ps)

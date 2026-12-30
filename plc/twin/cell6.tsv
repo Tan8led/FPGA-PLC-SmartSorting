@@ -1,0 +1,41 @@
+AUTO_OK	I0.0	Run permit
+ESTOP	I0.1	E-Stop
+LINK_OK	I0.2	Link healthy
+ENABLE	M0.0	Cell enabled
+LINK_ALM	Q0.7	Link down
+PRESENT	V30.0	Tote in position
+GRIP_OK	V30.1	Clamped
+UP_OK	V30.2	Lift raised
+TILT_OK	V30.3	Tilt limit
+EMPTIED	V30.4	Discharged
+HOME_OK	V30.5	Lift lowered
+HOPPER	V30.6	Hopper occupied
+READY	V30.7	Camera ready
+TIP_HOME	V31.0	Upright
+FAULT	V31.1	Feeder fault
+CAN_DUMP	V31.2	Hopper capacity available
+GRIP_OPEN	V31.3	Clamp released
+MOTION	M0.1	Interlocks satisfied
+CLAMP	Q0.0	Clamp
+LIFT	Q0.1	Raise
+TIP	Q0.2	Tilt
+UPRIGHT	Q0.3	Return upright
+LOWER	Q0.4	Lower
+RECYCLE	Q0.5	Recover empty tote
+SINGLE	Q0.6	Singulate
+DUMP	M3.0	Discharge to hopper
+REQ_1	V34.0	Transfer request
+OK_1	V35.0	Source verified or destination free
+GRANT_1	M8.0	Transfer acknowledgment
+REQ_2	V34.1	Transfer request
+OK_2	V35.1	Source verified or destination free
+GRANT_2	M8.1	Transfer acknowledgment
+REQ_3	V34.2	Transfer request
+OK_3	V35.2	Source verified or destination free
+GRANT_3	M8.2	Transfer acknowledgment
+REQ_4	V34.3	Transfer request
+OK_4	V35.3	Source verified or destination free
+GRANT_4	M8.3	Transfer acknowledgment
+REQ_5	V34.4	Transfer request
+OK_5	V35.4	Source verified or destination free
+GRANT_5	M8.4	Transfer acknowledgment

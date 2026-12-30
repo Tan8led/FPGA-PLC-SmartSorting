@@ -1,0 +1,192 @@
+
+****** Vivado v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source fpga/accelerated/check.tcl -notrace
+Scanning sources...
+Finished scanning sources
+Device xc7z010clg400-1 top sorting_pl simulation tb_stream
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_stream' in fileset 'sim_1'...
+INFO: [SIM-utils-43] Exported 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/s0b.mem'
+INFO: [SIM-utils-43] Exported 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/s0w.mem'
+INFO: [SIM-utils-43] Exported 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/s1b.mem'
+INFO: [SIM-utils-43] Exported 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/s1w.mem'
+INFO: [SIM-utils-43] Exported 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/s2b.mem'
+INFO: [SIM-utils-43] Exported 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/s2w.mem'
+INFO: [SIM-utils-43] Exported 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/s3b.mem'
+INFO: [SIM-utils-43] Exported 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/s3w.mem'
+INFO: [SIM-utils-43] Exported 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/s4b.mem'
+INFO: [SIM-utils-43] Exported 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/s4w.mem'
+INFO: [SIM-utils-43] Exported 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/frame.mem'
+INFO: [SIM-utils-43] Exported 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/frame.mem'
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -prj tb_stream_vlog.prj"
+
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/FPGA_PLC_SmartSorting/fpga/rtl/fpga_plc_bridge.v" into library xil_defaultlib
+
+INFO: [VRFC 10-311] analyzing module fpga_plc_bridge
+
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA_PLC_SmartSorting/fpga/rtl/stream/cnn_stage.sv" into library xil_defaultlib
+
+INFO: [VRFC 10-311] analyzing module cnn_stage
+
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA_PLC_SmartSorting/fpga/rtl/stream/stream_sort.sv" into library xil_defaultlib
+
+INFO: [VRFC 10-311] analyzing module stream_sort
+
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA_PLC_SmartSorting/fpga/tb/tb_stream.sv" into library xil_defaultlib
+
+INFO: [VRFC 10-311] analyzing module tb_stream
+
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+
+INFO: [VRFC 10-311] analyzing module glbl
+
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim'
+Vivado Simulator 2018.3
+
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+
+Running: E:/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe -wto 110cdb92290c45c4b0de32e429e9124a --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_stream_behav xil_defaultlib.tb_stream xil_defaultlib.glbl -log elaborate.log 
+
+Using 2 slave threads.
+
+Starting static elaboration
+
+Completed static elaboration
+
+Starting simulation data flow analysis
+
+Completed simulation data flow analysis
+
+Time Resolution for simulation is 1ps
+
+Compiling module xil_defaultlib.cnn_stage_default
+
+Compiling module xil_defaultlib.cnn_stage(W=27,CI=16,CO=32,P=2,S...
+
+Compiling module xil_defaultlib.cnn_stage(W=12,CI=32,CO=48,SHIFT...
+
+Compiling module xil_defaultlib.cnn_stage(W=5,CI=48,CO=64,L=8,SH...
+
+Compiling module xil_defaultlib.cnn_stage(W=3,CI=64,CO=5,L=5,SHI...
+
+Compiling module xil_defaultlib.fpga_plc_bridge(HOLD_CYCLES=16,G...
+
+Compiling module xil_defaultlib.stream_sort(HOLD=16,GAP=10)
+
+Compiling module xil_defaultlib.tb_stream
+
+Compiling module xil_defaultlib.glbl
+
+Built simulation snapshot tb_stream_behav
+
+
+
+****** Webtalk v2018.3 (64-bit)
+
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+
+
+source D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim/xsim.dir/tb_stream_behav/webtalk/xsim_webtalk.tcl -notrace
+
+INFO: [Common 17-206] Exiting Webtalk at Mon Dec 28 21:05:16 2026...
+
+INFO: [USF-XSim-69] 'elaborate' step finished in '3' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'D:/FPGA_PLC_SmartSorting/fpga/vivado/xc7z010clg400-1/sorter.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_stream_behav -key {Behavioral:sim_1:Functional:tb_stream} -tclbatch {tb_stream.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+source tb_stream.tcl
+WARNING: Simulation object /tb_stream/file_name was not traceable in the design for the following reason:
+Vivado Simulator does not support tracing of System Verilog Dynamic Type object.
+S 0 89854
+S 1 -21816
+S 2 -19323
+S 3 -20499
+S 4 -33284
+CYCLES 126855
+R 0 109177 0 0 2537100
+B 0 0 0
+B 1 0 0
+B 2 0 0
+B 3 0 0
+B 4 1 0
+B 5 1 0
+B 6 1 0
+B 7 1 0
+B 8 1 0
+B 9 1 0
+B 10 1 0
+B 11 1 0
+B 12 1 0
+B 13 1 0
+B 14 1 0
+B 15 1 0
+B 16 1 0
+B 17 1 0
+B 18 1 0
+B 19 1 0
+B 20 0 0
+B 21 0 0
+B 22 0 0
+B 23 0 0
+B 24 0 0
+B 25 0 7
+B 26 0 7
+B 27 0 7
+B 28 0 7
+B 29 0 7
+B 30 1 7
+B 31 1 7
+B 32 1 7
+B 33 1 7
+B 34 1 7
+B 35 1 7
+B 36 1 7
+B 37 1 7
+B 38 1 7
+B 39 1 7
+B 40 1 7
+B 41 1 7
+B 42 1 7
+B 43 1 7
+B 44 1 7
+B 45 1 7
+B 46 0 7
+B 47 0 7
+B 48 0 7
+B 49 0 7
+B 50 0 7
+B 51 0 0
+B 52 0 0
+B 53 0 0
+B 54 0 0
+B 55 0 0
+B 56 0 0
+DONE
+$finish called at time : 2601051 ns : File "D:/FPGA_PLC_SmartSorting/fpga/tb/tb_stream.sv" Line 41
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:09 . Memory (MB): peak = 342.969 ; gain = 0.027
+xsim: Time (s): cpu = 00:00:00 ; elapsed = 00:00:10 . Memory (MB): peak = 342.969 ; gain = 6.023
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_stream_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for all
+launch_simulation: Time (s): cpu = 00:00:00 ; elapsed = 00:00:17 . Memory (MB): peak = 342.969 ; gain = 12.133
+INFO: [Simtcl 6-16] Simulation closed
+INFO: [Common 17-206] Exiting Vivado at Mon Dec 28 21:05:29 2026...

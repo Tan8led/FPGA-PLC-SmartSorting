@@ -1,0 +1,106 @@
+{
+  "model_name": "NaiSortNet5-V4-QAT-INT8",
+  "widths": [
+    16,
+    32,
+    48,
+    64
+  ],
+  "shifts": [
+    6,
+    7,
+    8,
+    8
+  ],
+  "num_classes": 5,
+  "quantized_rom_bytes": 50052,
+  "bit_exact_verified": "5/5",
+  "test_5cls_overall_acc": 86.87,
+  "test_5cls_macro_acc": 82.77,
+  "test_reject_recall": 68.1,
+  "recommended_fpga_margin_th": 11500,
+  "with_fpga_margin_rejection_test": {
+    "product_4lane_precision_pct": 95.59,
+    "product_pass_through_pct": 81.61,
+    "reject_lane_recall_pct": 91.38
+  },
+  "ablation_comparison": [
+    {
+      "label": "V1 10类从头\n(51.7 KiB)",
+      "test_overall": 80.48,
+      "test_macro": 57.79,
+      "reject_recall": 73.3
+    },
+    {
+      "label": "V2 10类蒸馏\n(51.7 KiB)",
+      "test_overall": 86.25,
+      "test_macro": 56.89,
+      "reject_recall": 69.0
+    },
+    {
+      "label": "V3 10类QAT\n(51.7 KiB)",
+      "test_overall": 83.53,
+      "test_macro": 58.63,
+      "reject_recall": 81.9
+    },
+    {
+      "label": "V4 黄金5类QAT\n(48.9 KiB 定版)",
+      "test_overall": 86.87,
+      "test_macro": 82.77,
+      "reject_recall": 68.1
+    },
+    {
+      "label": "ResNet34 5类教师\n(FP32 85MB)",
+      "test_overall": 92.1,
+      "test_macro": 86.28,
+      "reject_recall": 77.59
+    }
+  ],
+  "per_class_test": [
+    {
+      "class_id": 0,
+      "class_name": "nailong",
+      "cn_name": "奶龙",
+      "plc_output": "Q0.1",
+      "test_count": 126,
+      "correct": 111,
+      "accuracy_pct": 88.1
+    },
+    {
+      "class_id": 1,
+      "class_name": "naiwa",
+      "cn_name": "奶蛙",
+      "plc_output": "Q0.2",
+      "test_count": 638,
+      "correct": 576,
+      "accuracy_pct": 90.28
+    },
+    {
+      "class_id": 2,
+      "class_name": "naidan",
+      "cn_name": "奶蛋",
+      "plc_output": "Q0.3",
+      "test_count": 40,
+      "correct": 34,
+      "accuracy_pct": 85.0
+    },
+    {
+      "class_id": 3,
+      "class_name": "naishu",
+      "cn_name": "奶鼠",
+      "plc_output": "Q0.4",
+      "test_count": 17,
+      "correct": 14,
+      "accuracy_pct": 82.35
+    },
+    {
+      "class_id": 4,
+      "class_name": "non_target",
+      "cn_name": "非奶龙异物",
+      "plc_output": "Q0.5",
+      "test_count": 116,
+      "correct": 79,
+      "accuracy_pct": 68.1
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "class_id": 0,
+    "class_name": "nailong",
+    "cn_name": "奶龙",
+    "plc_lane": "lane1_nailong",
+    "orig_total": 841,
+    "train_orig": 589,
+    "train_gif_extra": 0,
+    "train_total": 589,
+    "val": 126,
+    "test": 126
+  },
+  {
+    "class_id": 1,
+    "class_name": "naiwa",
+    "cn_name": "奶蛙",
+    "plc_lane": "lane2_frog",
+    "orig_total": 4253,
+    "train_orig": 2977,
+    "train_gif_extra": 0,
+    "train_total": 2977,
+    "val": 638,
+    "test": 638
+  },
+  {
+    "class_id": 2,
+    "class_name": "little_naiwa",
+    "cn_name": "小奶蛙",
+    "plc_lane": "lane2_frog",
+    "orig_total": 26,
+    "train_orig": 18,
+    "train_gif_extra": 38,
+    "train_total": 56,
+    "val": 4,
+    "test": 4
+  },
+  {
+    "class_id": 3,
+    "class_name": "naidan",
+    "cn_name": "奶蛋",
+    "plc_lane": "lane3_cute",
+    "orig_total": 265,
+    "train_orig": 185,
+    "train_gif_extra": 37,
+    "train_total": 222,
+    "val": 40,
+    "test": 40
+  },
+  {
+    "class_id": 4,
+    "class_name": "naishu",
+    "cn_name": "奶鼠",
+    "plc_lane": "lane3_cute",
+    "orig_total": 113,
+    "train_orig": 79,
+    "train_gif_extra": 47,
+    "train_total": 126,
+    "val": 17,
+    "test": 17
+  },
+  {
+    "class_id": 5,
+    "class_name": "naidou",
+    "cn_name": "奶豆",
+    "plc_lane": "lane3_cute",
+    "orig_total": 31,
+    "train_orig": 21,
+    "train_gif_extra": 0,
+    "train_total": 21,
+    "val": 5,
+    "test": 5
+  },
+  {
+    "class_id": 6,
+    "class_name": "dounai",
+    "cn_name": "豆奶",
+    "plc_lane": "lane3_cute",
+    "orig_total": 10,
+    "train_orig": 6,
+    "train_gif_extra": 0,
+    "train_total": 6,
+    "val": 2,
+    "test": 2
+  },
+  {
+    "class_id": 7,
+    "class_name": "niulai",
+    "cn_name": "牛来",
+    "plc_lane": "lane3_cute",
+    "orig_total": 10,
+    "train_orig": 6,
+    "train_gif_extra": 27,
+    "train_total": 33,
+    "val": 2,
+    "test": 2
+  },
+  {
+    "class_id": 8,
+    "class_name": "nai_emblem",
+    "cn_name": "奶校徽",
+    "plc_lane": "lane4_reject_special",
+    "orig_total": 21,
+    "train_orig": 15,
+    "train_gif_extra": 0,
+    "train_total": 15,
+    "val": 3,
+    "test": 3
+  },
+  {
+    "class_id": 9,
+    "class_name": "non_target",
+    "cn_name": "非奶龙异物",
+    "plc_lane": "lane4_reject_special",
+    "orig_total": 773,
+    "train_orig": 541,
+    "train_gif_extra": 0,
+    "train_total": 541,
+    "val": 116,
+    "test": 116
+  }
+]

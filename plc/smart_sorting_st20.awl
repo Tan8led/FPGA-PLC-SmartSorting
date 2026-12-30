@@ -1,0 +1,638 @@
+ORGANIZATION_BLOCK MAIN:OB1
+TITLE=ST20 single item sorter
+BEGIN
+Network 1
+// Cold start - clear sequence memory
+LD SM0.1
+R M0.0, 80
+Network 2
+// Start positive edge
+LD I0.0
+EU
+= M3.0
+Network 3
+// Acknowledge positive edge
+LD I0.3
+EU
+= M3.1
+Network 4
+// Photo positive edge
+LD I0.4
+EU
+= M3.2
+Network 5
+// Valid positive edge
+LD I1.0
+EU
+= M3.3
+Network 6
+// Jog positive edge
+LD I1.3
+EU
+= M3.4
+Network 7
+// Heartbeat high limit 3 s
+LD I1.1
+TON T38, +30
+Network 8
+// Heartbeat low limit 3 s
+LDN I1.1
+TON T39, +30
+Network 9
+// Photo blocked 600 ms
+LD I0.4
+TON T41, +6
+Network 10
+// VALID stuck 500 ms
+LD I1.0
+TON T42, +5
+Network 11
+// Latch stuck input before any stroke
+LD T41
+O T42
+S M3.6, 1
+Network 12
+// Heartbeat rising edge
+LD I1.1
+EU
+= M6.0
+Network 13
+// Heartbeat falling edge
+LDN I1.1
+EU
+= M6.1
+Network 14
+// Heartbeat transition
+LD M6.0
+O M6.1
+= M6.2
+Network 15
+// Qualify prior half period 300 to 799 ms
+LD M6.2
+AW>= T43, +3
+AW< T43, +8
+= M6.3
+Network 16
+// Discard bad interval
+LD M6.2
+AN M6.3
+= M6.4
+Network 17
+// Three consecutive intervals required
+LD M6.3
+LD M6.4
+O T43
+O SM0.1
+O V13.0
+CTU C5, +3
+Network 18
+// Time since latest transition
+LDN M6.2
+TON T43, +8
+Network 19
+// Reject persistent invalid heartbeat rate
+LDN C5
+TON T44, +30
+Network 20
+// Monitor heartbeat even after trip
+LD T38
+O T39
+O T44
+O V13.0
+= M0.3
+Network 21
+// Alarm requests purge - wait for 110 with VALID low
+LD M0.2
+AN I1.0
+AN I0.5
+A I0.6
+A I0.7
+S M4.3, 1
+Network 22
+// Forget purge response on new traffic or after reset
+LD I1.0
+O V13.0
+ON M0.2
+R M4.3, 1
+Network 23
+// Purge complete - 111 stable 300 ms and line empty
+LD M4.3
+A M0.2
+A I0.5
+A I0.6
+A I0.7
+AN I1.0
+AN I0.4
+TON T40, +3
+Network 24
+// Reserved purge codes 110 and 111
+LD I0.6
+A I0.7
+= M4.5
+Network 25
+// Reset after cause cleared and line empty
+LD M3.1
+A T40
+A C5
+AN I0.2
+AN M0.3
+AN I0.4
+AN I1.0
+AN I1.3
+AN I0.0
+AN M0.0
+= M3.5
+Network 26
+// Acknowledge alarm
+LD M3.5
+R M0.2, 1
+Network 27
+// Acknowledge tracking fault
+LD M3.5
+R M3.6, 1
+Network 28
+// Consume purge response once
+LD M3.5
+R M4.3, 1
+Network 29
+// Admit start only from idle
+LD M3.0
+A C5
+AN M4.5
+AN I0.3
+AN I0.4
+AN I1.0
+AN SM0.1
+= M3.7
+Network 30
+// Run request - stop dominant
+LD M3.7
+O M0.0
+AN I0.1
+AN I0.2
+AN I1.2
+AN M0.2
+AN M0.3
+AN M0.4
+= M4.0
+Network 31
+// Stop or mode change during travel requires clear line
+LD M0.1
+AN M4.0
+S M3.6, 1
+Network 32
+// Unexpected entry or no timer reset gap
+LD M0.1
+O T37
+O M5.0
+A M3.2
+A M4.0
+S M3.6, 1
+Network 33
+// Require qualified heartbeat at entry and throughout tracking
+LD M3.2
+O M0.1
+A M4.0
+AN C5
+S M3.6, 1
+Network 34
+// One photo edge opens one slot
+LD M4.0
+A M3.2
+AN M0.1
+AN M3.6
+S M0.1, 1
+Network 35
+// Travel clock - 100 ms units
+LD M0.1
+A M4.0
+TON T37, +60
+Network 36
+// Orphan valid signal
+LD M4.0
+A M3.3
+AN M0.1
+S M3.6, 1
+Network 37
+// Timeout before the first actuator
+LD M0.1
+AN M0.7
+AW>= T37, +8
+S M3.6, 1
+Network 38
+// Bus bit 0 - direct
+LD I0.5
+= M8.0
+Network 39
+// Bus bit 0 - inverse
+LDN I0.5
+= M9.0
+Network 40
+// Bus bit 1 - direct
+LD I0.6
+= M8.1
+Network 41
+// Bus bit 1 - inverse
+LDN I0.6
+= M9.1
+Network 42
+// Bus bit 2 - direct
+LD I0.7
+= M8.2
+Network 43
+// Bus bit 2 - inverse
+LDN I0.7
+= M9.2
+Network 44
+// Second strobe must follow a qualified low gap
+LD M3.3
+A M7.0
+AN T34
+S M3.6, 1
+Network 45
+// Gap too long - check before resetting T34
+LD M7.0
+AN M0.7
+AW>= T34, +16
+S M3.6, 1
+Network 46
+// Extra strobe after a complete frame
+LD M0.7
+A M3.3
+S M3.6, 1
+Network 47
+// First strobe - capture a candidate only
+LD M0.1
+A M4.0
+A M3.3
+AN M7.0
+AN M0.7
+AN M3.6
+= M4.1
+Network 48
+// Buffer data without arming outputs
+LD M4.1
+MOVB MB8, VB11
+Network 49
+// Codes 5 to 7 invalid in first phase
+LD M4.1
+AB>= VB11, 5
+S M3.6, 1
+Network 50
+// Data must remain stable across every high scan
+LD M0.1
+A I1.0
+AN M7.0
+AB<> MB8, VB11
+S M3.6, 1
+Network 51
+// Inverse must still match at falling edge (50 ms hold)
+LD I1.0
+O M5.0
+A M0.1
+A M7.0
+AB<> MB9, VB11
+S M3.6, 1
+Network 52
+// VALID falling edge in active slot
+LD M0.1
+A M5.0
+AN I1.0
+= M7.1
+Network 53
+// Require at least two consecutive high scans
+LD M7.1
+AN M7.3
+S M3.6, 1
+Network 54
+// Remember two consecutive high scans
+LD I1.0
+A M5.0
+= M7.3
+Network 55
+// Reject short pulse before resetting timer
+LD M7.1
+AN T33
+S M3.6, 1
+Network 56
+// Reject excessive high time
+LD M0.1
+AW>= T33, +22
+S M3.6, 1
+Network 57
+// High time at least 100 ms - 10 ms ticks
+LD I1.0
+TON T33, +10
+Network 58
+// Complete only on qualified second falling edge
+LD M7.1
+A M7.0
+A M4.0
+AN M3.6
+AN M0.7
+= M7.2
+Network 59
+// Publish verified station
+LD M7.2
+MOVB VB11, VB10
+Network 60
+// Arm the stroke only after both pulses
+LD M7.2
+S M0.7, 1
+Network 61
+// First qualified falling edge - expect inverse
+LD M7.1
+AN M0.7
+AN M3.6
+S M7.0, 1
+Network 62
+// Low gap at least 50 ms - 10 ms ticks
+LD M7.0
+AN M0.7
+AN I1.0
+TON T34, +5
+Network 63
+// Common motion permit
+LD M4.0
+AN M3.6
+AN M0.2
+AN M0.3
+AN I0.2
+= M4.2
+Network 64
+// Box 1 replaced - clear full counter only
+LD C0
+A M3.5
+= M5.1
+Network 65
+// Count completed stroke 1 - use previous auto coil
+LD M1.0
+A M4.2
+AW>= T37, +15
+LD M5.1
+CTU C0, +50
+Network 66
+// Box 2 replaced - clear full counter only
+LD C1
+A M3.5
+= M5.2
+Network 67
+// Count completed stroke 2 - use previous auto coil
+LD M1.1
+A M4.2
+AW>= T37, +25
+LD M5.2
+CTU C1, +50
+Network 68
+// Box 3 replaced - clear full counter only
+LD C2
+A M3.5
+= M5.3
+Network 69
+// Count completed stroke 3 - use previous auto coil
+LD M1.2
+A M4.2
+AW>= T37, +35
+LD M5.3
+CTU C2, +50
+Network 70
+// Box 4 replaced - clear full counter only
+LD C3
+A M3.5
+= M5.4
+Network 71
+// Count completed stroke 4 - use previous auto coil
+LD M1.3
+A M4.2
+AW>= T37, +45
+LD M5.4
+CTU C3, +50
+Network 72
+// Box 5 replaced - clear full counter only
+LD C4
+A M3.5
+= M5.5
+Network 73
+// Count completed stroke 5 - use previous auto coil
+LD M1.4
+A M4.2
+AW>= T37, +55
+LD M5.5
+CTU C4, +10
+Network 74
+// Full bins - evaluated after CTU
+LD C0
+O C1
+O C2
+O C3
+O C4
+= M0.4
+Network 75
+// Fault latch - active causes win
+LD I0.2
+O M0.3
+O M0.4
+O M3.6
+S M0.2, 1
+Network 76
+// Final run latch
+LD M4.2
+AN M0.2
+= M0.0
+Network 77
+// Automatic enable
+LD M0.0
+AN I1.2
+= M0.5
+Network 78
+// Manual permit
+LD I1.2
+A C5
+AN I1.0
+AN M4.5
+AN I0.1
+AN I0.2
+AN I0.3
+AN M0.2
+AN SM0.1
+= M0.6
+Network 79
+// Release slot on stop or after six seconds
+LD T37
+ON M0.5
+R M0.1, 1
+Network 80
+// Disarm old result
+LDN M0.1
+R M0.7, 1
+Network 81
+// Clear receive phase on completion or abort
+LDN M0.1
+O M0.7
+R M7.0, 1
+Network 82
+// Clear uncommitted byte outside slot
+LDN M0.1
+MOVB 255, VB11
+Network 83
+// Invalidate old class
+LDN M0.7
+MOVB 255, VB10
+Network 84
+// Previous valid input for low gap check
+LD I1.0
+= M5.0
+Network 85
+// Auto 1 Nailong - 500 ms
+LD M0.5
+A M0.1
+A M0.7
+AB= VB10, 0
+AW>= T37, +10
+AW< T37, +15
+= M1.0
+Network 86
+// Auto 2 Naiwa - 500 ms
+LD M0.5
+A M0.1
+A M0.7
+AB= VB10, 1
+AW>= T37, +20
+AW< T37, +25
+= M1.1
+Network 87
+// Auto 3 Naidan - 500 ms
+LD M0.5
+A M0.1
+A M0.7
+AB= VB10, 2
+AW>= T37, +30
+AW< T37, +35
+= M1.2
+Network 88
+// Auto 4 Naishu - 500 ms
+LD M0.5
+A M0.1
+A M0.7
+AB= VB10, 3
+AW>= T37, +40
+AW< T37, +45
+= M1.3
+Network 89
+// Auto 5 Reject or manual review - 500 ms
+LD M0.5
+A M0.1
+A M0.7
+AB= VB10, 4
+AW>= T37, +50
+AW< T37, +55
+= M1.4
+Network 90
+// Revoke manual selection outside manual permit
+LDN M0.6
+MOVB 255, VB12
+Network 91
+// Changed bus requires explicit reselection
+LD M0.6
+AB<> MB8, VB12
+MOVB 255, VB12
+Network 92
+// Manual START confirms station with jog released
+LD M0.6
+A M3.0
+AN I1.3
+AB< MB8, 5
+MOVB MB8, VB12
+Network 93
+// Jog 1 - lock choice until released
+LD M3.4
+AB= VB12, 0
+O M2.0
+A M0.6
+A I1.3
+= M2.0
+Network 94
+// Jog 2 - lock choice until released
+LD M3.4
+AB= VB12, 1
+O M2.1
+A M0.6
+A I1.3
+= M2.1
+Network 95
+// Jog 3 - lock choice until released
+LD M3.4
+AB= VB12, 2
+O M2.2
+A M0.6
+A I1.3
+= M2.2
+Network 96
+// Jog 4 - lock choice until released
+LD M3.4
+AB= VB12, 3
+O M2.3
+A M0.6
+A I1.3
+= M2.3
+Network 97
+// Jog 5 - lock choice until released
+LD M3.4
+AB= VB12, 4
+O M2.4
+A M0.6
+A I1.3
+= M2.4
+Network 98
+// Conveyor
+LD M0.5
+= Q0.0
+Network 99
+// Cylinder 1 Nailong
+LD M1.0
+O M2.0
+AN I0.1
+AN I0.2
+AN M0.2
+= Q0.1
+Network 100
+// Cylinder 2 Naiwa
+LD M1.1
+O M2.1
+AN I0.1
+AN I0.2
+AN M0.2
+= Q0.2
+Network 101
+// Cylinder 3 Naidan
+LD M1.2
+O M2.2
+AN I0.1
+AN I0.2
+AN M0.2
+= Q0.3
+Network 102
+// Cylinder 4 Naishu
+LD M1.3
+O M2.3
+AN I0.1
+AN I0.2
+AN M0.2
+= Q0.4
+Network 103
+// Cylinder 5 Reject or manual review
+LD M1.4
+O M2.4
+AN I0.1
+AN I0.2
+AN M0.2
+= Q0.5
+Network 104
+// Run indicator
+LD M0.5
+= Q0.6
+Network 105
+// Alarm indicator
+LD M0.2
+= Q0.7
+END_ORGANIZATION_BLOCK

@@ -1,0 +1,1536 @@
+ORGANIZATION_BLOCK MAIN:OB1
+TITLE=ST20 encoder sorter
+BEGIN
+Network 1
+// Cold start - clear sequence memory
+LD SM0.1
+R M0.0, 80
+Network 2
+// Start positive edge
+LD I0.0
+EU
+= M3.0
+Network 3
+// Acknowledge positive edge
+LD I0.3
+EU
+= M3.1
+Network 4
+// Photo positive edge
+LD I0.4
+EU
+= M3.2
+Network 5
+// Valid positive edge
+LD I1.0
+EU
+= M3.3
+Network 6
+// Jog positive edge
+LD I1.3
+EU
+= M3.4
+Network 7
+// Heartbeat high limit 3 s
+LD I1.1
+TON T38, +30
+Network 8
+// Heartbeat low limit 3 s
+LDN I1.1
+TON T39, +30
+Network 9
+// Photo blocked 600 ms
+LD I0.4
+TON T41, +6
+Network 10
+// VALID stuck 500 ms
+LD I1.0
+TON T42, +5
+Network 11
+// Latch stuck input before any stroke
+LD T41
+O T42
+S M3.6, 1
+Network 12
+// Heartbeat rising edge
+LD I1.1
+EU
+= M6.0
+Network 13
+// Heartbeat falling edge
+LDN I1.1
+EU
+= M6.1
+Network 14
+// Heartbeat transition
+LD M6.0
+O M6.1
+= M6.2
+Network 15
+// Qualify prior half period 300 to 799 ms
+LD M6.2
+AW>= T43, +3
+AW< T43, +8
+= M6.3
+Network 16
+// Discard bad interval
+LD M6.2
+AN M6.3
+= M6.4
+Network 17
+// Three consecutive intervals required
+LD M6.3
+LD M6.4
+O T43
+O SM0.1
+O V13.0
+CTU C5, +3
+Network 18
+// Time since latest transition
+LDN M6.2
+TON T43, +8
+Network 19
+// Reject persistent invalid heartbeat rate
+LDN C5
+TON T44, +30
+Network 20
+// Monitor heartbeat even after trip
+LD T38
+O T39
+O T44
+O V13.0
+= M0.3
+Network 21
+// Alarm requests purge - wait for 110 with VALID low
+LD M0.2
+AN I1.0
+AN I0.5
+A I0.6
+A I0.7
+S M4.3, 1
+Network 22
+// Forget purge response on new traffic or after reset
+LD I1.0
+O V13.0
+ON M0.2
+R M4.3, 1
+Network 23
+// Purge complete - 111 stable 300 ms and line empty
+LD M4.3
+A M0.2
+A I0.5
+A I0.6
+A I0.7
+AN I1.0
+AN I0.4
+TON T40, +3
+Network 24
+// Reserved purge codes 110 and 111
+LD I0.6
+A I0.7
+= M4.5
+Network 25
+// Reset after cause cleared and line empty
+LD M3.1
+A T40
+A C5
+AW< T43, +5
+AN I0.1
+A V23.0
+AN V22.0
+A V23.1
+AN V22.1
+A V23.2
+AN V22.2
+A V23.3
+AN V22.3
+A V23.4
+AN V22.4
+AN I0.2
+AN M0.3
+AN I0.4
+AN I1.0
+AN I1.3
+AN I0.0
+AN M0.0
+= M3.5
+Network 26
+// Acknowledge alarm
+LD M3.5
+R M0.2, 1
+Network 27
+// Acknowledge tracking fault
+LD M3.5
+R M3.6, 1
+Network 28
+// Consume purge response once
+LD M3.5
+R M4.3, 1
+Network 29
+// Admit start only from idle
+LD M3.0
+A C5
+AW< T43, +5
+AN I0.1
+A V23.0
+AN V22.0
+A V23.1
+AN V22.1
+A V23.2
+AN V22.2
+A V23.3
+AN V22.3
+A V23.4
+AN V22.4
+AN M4.5
+AN I0.3
+AN I0.4
+AN I1.0
+AN SM0.1
+= M3.7
+Network 30
+// Run request - stop dominant
+LD M3.7
+O M0.0
+AN I0.1
+AN I0.2
+AN I1.2
+AN M0.2
+AN M0.3
+AN M0.4
+= M4.0
+Network 31
+// Stop or mode change during travel requires clear line
+LD M14.0
+O M0.1
+AN M4.0
+S M3.6, 1
+Network 32
+// Unexpected entry or no timer reset gap
+LDN M14.1
+O M0.1
+O T37
+O M5.0
+A M3.2
+A M4.0
+S M3.6, 1
+Network 33
+// Require qualified heartbeat at entry and throughout tracking
+LD M3.2
+O M0.1
+O M14.0
+A M4.0
+AN C5
+S M3.6, 1
+Network 34
+// One photo edge opens one slot
+LD M4.0
+A M3.2
+AN M0.1
+AN M3.6
+S M0.1, 1
+Network 35
+// Receiver clock - 100 ms units
+LD M0.1
+A M4.0
+TON T37, +60
+Network 36
+// Orphan valid signal
+LD M4.0
+A M3.3
+AN M0.1
+S M3.6, 1
+Network 37
+// Timeout before the first actuator
+LD M0.1
+AN M0.7
+AW>= T37, +8
+S M3.6, 1
+Network 38
+// Bus bit 0 - direct
+LD I0.5
+= M8.0
+Network 39
+// Bus bit 0 - inverse
+LDN I0.5
+= M9.0
+Network 40
+// Bus bit 1 - direct
+LD I0.6
+= M8.1
+Network 41
+// Bus bit 1 - inverse
+LDN I0.6
+= M9.1
+Network 42
+// Bus bit 2 - direct
+LD I0.7
+= M8.2
+Network 43
+// Bus bit 2 - inverse
+LDN I0.7
+= M9.2
+Network 44
+// Second strobe must follow a qualified low gap
+LD M3.3
+A M7.0
+AN T34
+S M3.6, 1
+Network 45
+// Gap too long - check before resetting T34
+LD M7.0
+AN M0.7
+AW>= T34, +16
+S M3.6, 1
+Network 46
+// Extra strobe after a complete frame
+LD M0.7
+A M3.3
+S M3.6, 1
+Network 47
+// First strobe - capture a candidate only
+LD M0.1
+A M4.0
+A M3.3
+AN M7.0
+AN M0.7
+AN M3.6
+= M4.1
+Network 48
+// Buffer data without arming outputs
+LD M4.1
+MOVB MB8, VB11
+Network 49
+// Codes 5 to 7 invalid in first phase
+LD M4.1
+AB>= VB11, 5
+S M3.6, 1
+Network 50
+// Data must remain stable across every high scan
+LD M0.1
+A I1.0
+AN M7.0
+AB<> MB8, VB11
+S M3.6, 1
+Network 51
+// Inverse must still match at falling edge (50 ms hold)
+LD I1.0
+O M5.0
+A M0.1
+A M7.0
+AB<> MB9, VB11
+S M3.6, 1
+Network 52
+// VALID falling edge in active slot
+LD M0.1
+A M5.0
+AN I1.0
+= M7.1
+Network 53
+// Require at least two consecutive high scans
+LD M7.1
+AN M7.3
+S M3.6, 1
+Network 54
+// Remember two consecutive high scans
+LD I1.0
+A M5.0
+= M7.3
+Network 55
+// Reject short pulse before resetting timer
+LD M7.1
+AN T33
+S M3.6, 1
+Network 56
+// Reject excessive high time
+LD M0.1
+AW>= T33, +22
+S M3.6, 1
+Network 57
+// High time at least 100 ms - 10 ms ticks
+LD I1.0
+TON T33, +10
+Network 58
+// Complete only on qualified second falling edge
+LD M7.1
+A M7.0
+A M4.0
+AN M3.6
+AN M0.7
+= M7.2
+Network 59
+// Publish verified station
+LD M7.2
+MOVB VB11, VB10
+Network 60
+// Arm the stroke only after both pulses
+LD M7.2
+S M0.7, 1
+Network 61
+// First qualified falling edge - expect inverse
+LD M7.1
+AN M0.7
+AN M3.6
+S M7.0, 1
+Network 62
+// Low gap at least 50 ms - 10 ms ticks
+LD M7.0
+AN M0.7
+AN I1.0
+TON T34, +5
+Network 63
+// Cold start - clear slot and actuator flags
+LD SM0.1
+R M10.0, 80
+Network 64
+// Initialize VW90
+LD SM0.1
+MOVW +50, VW90
+Network 65
+// Initialize VW92
+LD SM0.1
+MOVW +10, VW92
+Network 66
+// Initialize VW32
+LD SM0.1
+MOVW +950, VW32
+Network 67
+// All home and none extended
+LD V23.0
+A V23.1
+A V23.2
+A V23.3
+A V23.4
+AN V22.0
+AN V22.1
+AN V22.2
+AN V22.3
+AN V22.4
+= M14.5
+Network 68
+// Encoder below range
+LD M4.0
+AW< VW20, +0
+S M3.6, 1
+Network 69
+// Encoder above 3 mm per 20 ms
+LD M4.0
+AW>= VW20, +31
+S M3.6, 1
+Network 70
+// Motor command without displacement 600 ms
+LD Q0.0
+AN V13.1
+AW= VW20, +0
+TON T45, +6
+Network 71
+// Conveyor blocked
+LD T45
+S M3.6, 1
+Network 72
+// Accumulate minimum entry pitch 95 mm
+LD M4.0
+AW< VW32, +950
+AW>= VW20, +0
+AW< VW20, +31
++I VW20, VW32
+Network 73
+// Reset pitch on admission
+LD M3.2
+A M4.0
+MOVW +0, VW32
+Network 74
+// Clear pitch after physical clearance
+LD M3.5
+MOVW +950, VW32
+Network 75
+// Initialize receiver position
+LD M3.2
+MOVW +0, VW30
+Network 76
+// Follow work during reception
+LD M0.1
+AN M3.2
+AN M0.7
+O M7.2
+AN M3.2
+AW>= VW20, +0
+AW< VW20, +31
++I VW20, VW30
+Network 77
+// Missed recognition deadline - stop before first station
+LD M0.1
+AN M0.7
+AW>= VW30, +950
+S M3.6, 1
+Network 78
+// Lane 1 target in 0.1 mm
+LD M7.2
+AB= VB10, 0
+MOVW +1000, VW34
+Network 79
+// Lane 1 reserve one place
+LD M7.2
+AB= VB10, 0
++I +1, VW100
+Network 80
+// Lane 2 target in 0.1 mm
+LD M7.2
+AB= VB10, 1
+MOVW +2000, VW34
+Network 81
+// Lane 2 reserve one place
+LD M7.2
+AB= VB10, 1
++I +1, VW102
+Network 82
+// Lane 3 target in 0.1 mm
+LD M7.2
+AB= VB10, 2
+MOVW +3000, VW34
+Network 83
+// Lane 3 reserve one place
+LD M7.2
+AB= VB10, 2
++I +1, VW104
+Network 84
+// Lane 4 target in 0.1 mm
+LD M7.2
+AB= VB10, 3
+MOVW +4000, VW34
+Network 85
+// Lane 4 reserve one place
+LD M7.2
+AB= VB10, 3
++I +1, VW106
+Network 86
+// Lane 5 target in 0.1 mm
+LD M7.2
+AB= VB10, 4
+MOVW +5000, VW34
+Network 87
+// Lane 5 reserve one place
+LD M7.2
+AB= VB10, 4
++I +1, VW108
+Network 88
+// Unallocated frame
+LD M7.2
+= M14.2
+Network 89
+// Slot 1 encoder delta
+LD M12.0
+A M4.0
+AW>= VW20, +0
+AW< VW20, +31
++I VW20, VW50
+Network 90
+// Slot 1 first free
+LD M14.2
+AN M12.0
+= M10.0
+Network 91
+// Slot 1 lane
+LD M10.0
+MOVB VB10, VB40
+Network 92
+// Slot 1 travel
+LD M10.0
+MOVW VW30, VW50
+Network 93
+// Slot 1 target
+LD M10.0
+MOVW VW34, VW70
+Network 94
+// Slot 1 occupy
+LD M10.0
+S M12.0, 1
+Network 95
+// Slot 1 accept
+LD M10.0
+R M14.2, 1
+Network 96
+// Slot 2 encoder delta
+LD M12.1
+A M4.0
+AW>= VW20, +0
+AW< VW20, +31
++I VW20, VW52
+Network 97
+// Slot 2 first free
+LD M14.2
+AN M12.1
+= M10.1
+Network 98
+// Slot 2 lane
+LD M10.1
+MOVB VB10, VB41
+Network 99
+// Slot 2 travel
+LD M10.1
+MOVW VW30, VW52
+Network 100
+// Slot 2 target
+LD M10.1
+MOVW VW34, VW72
+Network 101
+// Slot 2 occupy
+LD M10.1
+S M12.1, 1
+Network 102
+// Slot 2 accept
+LD M10.1
+R M14.2, 1
+Network 103
+// Slot 3 encoder delta
+LD M12.2
+A M4.0
+AW>= VW20, +0
+AW< VW20, +31
++I VW20, VW54
+Network 104
+// Slot 3 first free
+LD M14.2
+AN M12.2
+= M10.2
+Network 105
+// Slot 3 lane
+LD M10.2
+MOVB VB10, VB42
+Network 106
+// Slot 3 travel
+LD M10.2
+MOVW VW30, VW54
+Network 107
+// Slot 3 target
+LD M10.2
+MOVW VW34, VW74
+Network 108
+// Slot 3 occupy
+LD M10.2
+S M12.2, 1
+Network 109
+// Slot 3 accept
+LD M10.2
+R M14.2, 1
+Network 110
+// Slot 4 encoder delta
+LD M12.3
+A M4.0
+AW>= VW20, +0
+AW< VW20, +31
++I VW20, VW56
+Network 111
+// Slot 4 first free
+LD M14.2
+AN M12.3
+= M10.3
+Network 112
+// Slot 4 lane
+LD M10.3
+MOVB VB10, VB43
+Network 113
+// Slot 4 travel
+LD M10.3
+MOVW VW30, VW56
+Network 114
+// Slot 4 target
+LD M10.3
+MOVW VW34, VW76
+Network 115
+// Slot 4 occupy
+LD M10.3
+S M12.3, 1
+Network 116
+// Slot 4 accept
+LD M10.3
+R M14.2, 1
+Network 117
+// Slot 5 encoder delta
+LD M12.4
+A M4.0
+AW>= VW20, +0
+AW< VW20, +31
++I VW20, VW58
+Network 118
+// Slot 5 first free
+LD M14.2
+AN M12.4
+= M10.4
+Network 119
+// Slot 5 lane
+LD M10.4
+MOVB VB10, VB44
+Network 120
+// Slot 5 travel
+LD M10.4
+MOVW VW30, VW58
+Network 121
+// Slot 5 target
+LD M10.4
+MOVW VW34, VW78
+Network 122
+// Slot 5 occupy
+LD M10.4
+S M12.4, 1
+Network 123
+// Slot 5 accept
+LD M10.4
+R M14.2, 1
+Network 124
+// Slot 6 encoder delta
+LD M12.5
+A M4.0
+AW>= VW20, +0
+AW< VW20, +31
++I VW20, VW60
+Network 125
+// Slot 6 first free
+LD M14.2
+AN M12.5
+= M10.5
+Network 126
+// Slot 6 lane
+LD M10.5
+MOVB VB10, VB45
+Network 127
+// Slot 6 travel
+LD M10.5
+MOVW VW30, VW60
+Network 128
+// Slot 6 target
+LD M10.5
+MOVW VW34, VW80
+Network 129
+// Slot 6 occupy
+LD M10.5
+S M12.5, 1
+Network 130
+// Slot 6 accept
+LD M10.5
+R M14.2, 1
+Network 131
+// Fail closed on queue overflow
+LD M14.2
+S M3.6, 1
+Network 132
+// Slot 1 at target
+LD M12.0
+A M4.0
+AN V13.1
+AN M3.6
+A M14.5
+AW>= VW50, VW70
+= M13.0
+Network 133
+// Slot 1 dispatch station 1
+LD M13.0
+AB= VB40, 0
+S M1.0, 1
+Network 134
+// Slot 1 dispatch station 2
+LD M13.0
+AB= VB40, 1
+S M1.1, 1
+Network 135
+// Slot 1 dispatch station 3
+LD M13.0
+AB= VB40, 2
+S M1.2, 1
+Network 136
+// Slot 1 dispatch station 4
+LD M13.0
+AB= VB40, 3
+S M1.3, 1
+Network 137
+// Slot 1 dispatch station 5
+LD M13.0
+AB= VB40, 4
+S M1.4, 1
+Network 138
+// Slot 1 released to actuator
+LD M13.0
+R M12.0, 1
+Network 139
+// Slot 2 at target
+LD M12.1
+A M4.0
+AN V13.1
+AN M3.6
+A M14.5
+AW>= VW52, VW72
+= M13.1
+Network 140
+// Slot 2 dispatch station 1
+LD M13.1
+AB= VB41, 0
+S M1.0, 1
+Network 141
+// Slot 2 dispatch station 2
+LD M13.1
+AB= VB41, 1
+S M1.1, 1
+Network 142
+// Slot 2 dispatch station 3
+LD M13.1
+AB= VB41, 2
+S M1.2, 1
+Network 143
+// Slot 2 dispatch station 4
+LD M13.1
+AB= VB41, 3
+S M1.3, 1
+Network 144
+// Slot 2 dispatch station 5
+LD M13.1
+AB= VB41, 4
+S M1.4, 1
+Network 145
+// Slot 2 released to actuator
+LD M13.1
+R M12.1, 1
+Network 146
+// Slot 3 at target
+LD M12.2
+A M4.0
+AN V13.1
+AN M3.6
+A M14.5
+AW>= VW54, VW74
+= M13.2
+Network 147
+// Slot 3 dispatch station 1
+LD M13.2
+AB= VB42, 0
+S M1.0, 1
+Network 148
+// Slot 3 dispatch station 2
+LD M13.2
+AB= VB42, 1
+S M1.1, 1
+Network 149
+// Slot 3 dispatch station 3
+LD M13.2
+AB= VB42, 2
+S M1.2, 1
+Network 150
+// Slot 3 dispatch station 4
+LD M13.2
+AB= VB42, 3
+S M1.3, 1
+Network 151
+// Slot 3 dispatch station 5
+LD M13.2
+AB= VB42, 4
+S M1.4, 1
+Network 152
+// Slot 3 released to actuator
+LD M13.2
+R M12.2, 1
+Network 153
+// Slot 4 at target
+LD M12.3
+A M4.0
+AN V13.1
+AN M3.6
+A M14.5
+AW>= VW56, VW76
+= M13.3
+Network 154
+// Slot 4 dispatch station 1
+LD M13.3
+AB= VB43, 0
+S M1.0, 1
+Network 155
+// Slot 4 dispatch station 2
+LD M13.3
+AB= VB43, 1
+S M1.1, 1
+Network 156
+// Slot 4 dispatch station 3
+LD M13.3
+AB= VB43, 2
+S M1.2, 1
+Network 157
+// Slot 4 dispatch station 4
+LD M13.3
+AB= VB43, 3
+S M1.3, 1
+Network 158
+// Slot 4 dispatch station 5
+LD M13.3
+AB= VB43, 4
+S M1.4, 1
+Network 159
+// Slot 4 released to actuator
+LD M13.3
+R M12.3, 1
+Network 160
+// Slot 5 at target
+LD M12.4
+A M4.0
+AN V13.1
+AN M3.6
+A M14.5
+AW>= VW58, VW78
+= M13.4
+Network 161
+// Slot 5 dispatch station 1
+LD M13.4
+AB= VB44, 0
+S M1.0, 1
+Network 162
+// Slot 5 dispatch station 2
+LD M13.4
+AB= VB44, 1
+S M1.1, 1
+Network 163
+// Slot 5 dispatch station 3
+LD M13.4
+AB= VB44, 2
+S M1.2, 1
+Network 164
+// Slot 5 dispatch station 4
+LD M13.4
+AB= VB44, 3
+S M1.3, 1
+Network 165
+// Slot 5 dispatch station 5
+LD M13.4
+AB= VB44, 4
+S M1.4, 1
+Network 166
+// Slot 5 released to actuator
+LD M13.4
+R M12.4, 1
+Network 167
+// Slot 6 at target
+LD M12.5
+A M4.0
+AN V13.1
+AN M3.6
+A M14.5
+AW>= VW60, VW80
+= M13.5
+Network 168
+// Slot 6 dispatch station 1
+LD M13.5
+AB= VB45, 0
+S M1.0, 1
+Network 169
+// Slot 6 dispatch station 2
+LD M13.5
+AB= VB45, 1
+S M1.1, 1
+Network 170
+// Slot 6 dispatch station 3
+LD M13.5
+AB= VB45, 2
+S M1.2, 1
+Network 171
+// Slot 6 dispatch station 4
+LD M13.5
+AB= VB45, 3
+S M1.3, 1
+Network 172
+// Slot 6 dispatch station 5
+LD M13.5
+AB= VB45, 4
+S M1.4, 1
+Network 173
+// Slot 6 released to actuator
+LD M13.5
+R M12.5, 1
+Network 174
+// Station 1 impossible switches
+LD V23.0
+A V22.0
+S M3.6, 1
+Network 175
+// Station 1 advance limit
+LD Q0.1
+AN V22.0
+TON T46, +6
+Network 176
+// Station 1 home limit
+LDN Q0.1
+AN V23.0
+TON T51, +6
+Network 177
+// Station 1 cylinder timeout
+LD T46
+O T51
+S M3.6, 1
+Network 178
+// Station 1 begin return
+LD M1.0
+A Q0.1
+A V22.0
+S M11.0, 1
+Network 179
+// Station 1 remove coil
+LD M11.0
+R M1.0, 1
+Network 180
+// Station 2 impossible switches
+LD V23.1
+A V22.1
+S M3.6, 1
+Network 181
+// Station 2 advance limit
+LD Q0.2
+AN V22.1
+TON T47, +6
+Network 182
+// Station 2 home limit
+LDN Q0.2
+AN V23.1
+TON T52, +6
+Network 183
+// Station 2 cylinder timeout
+LD T47
+O T52
+S M3.6, 1
+Network 184
+// Station 2 begin return
+LD M1.1
+A Q0.2
+A V22.1
+S M11.1, 1
+Network 185
+// Station 2 remove coil
+LD M11.1
+R M1.1, 1
+Network 186
+// Station 3 impossible switches
+LD V23.2
+A V22.2
+S M3.6, 1
+Network 187
+// Station 3 advance limit
+LD Q0.3
+AN V22.2
+TON T48, +6
+Network 188
+// Station 3 home limit
+LDN Q0.3
+AN V23.2
+TON T53, +6
+Network 189
+// Station 3 cylinder timeout
+LD T48
+O T53
+S M3.6, 1
+Network 190
+// Station 3 begin return
+LD M1.2
+A Q0.3
+A V22.2
+S M11.2, 1
+Network 191
+// Station 3 remove coil
+LD M11.2
+R M1.2, 1
+Network 192
+// Station 4 impossible switches
+LD V23.3
+A V22.3
+S M3.6, 1
+Network 193
+// Station 4 advance limit
+LD Q0.4
+AN V22.3
+TON T49, +6
+Network 194
+// Station 4 home limit
+LDN Q0.4
+AN V23.3
+TON T54, +6
+Network 195
+// Station 4 cylinder timeout
+LD T49
+O T54
+S M3.6, 1
+Network 196
+// Station 4 begin return
+LD M1.3
+A Q0.4
+A V22.3
+S M11.3, 1
+Network 197
+// Station 4 remove coil
+LD M11.3
+R M1.3, 1
+Network 198
+// Station 5 impossible switches
+LD V23.4
+A V22.4
+S M3.6, 1
+Network 199
+// Station 5 advance limit
+LD Q0.5
+AN V22.4
+TON T50, +6
+Network 200
+// Station 5 home limit
+LDN Q0.5
+AN V23.4
+TON T55, +6
+Network 201
+// Station 5 cylinder timeout
+LD T50
+O T55
+S M3.6, 1
+Network 202
+// Station 5 begin return
+LD M1.4
+A Q0.5
+A V22.4
+S M11.4, 1
+Network 203
+// Station 5 remove coil
+LD M11.4
+R M1.4, 1
+Network 204
+// Common motion permit
+LD M4.0
+AN M3.6
+AN M0.2
+AN M0.3
+AN I0.2
+= M4.2
+Network 205
+// Box 1 replaced - clear full counter only
+LD C0
+A M3.5
+= M5.1
+Network 206
+// Station 1 confirmed home after advance
+LD M11.0
+A V23.0
+AN V22.0
+A M4.2
+= M15.0
+Network 207
+// Station 1 count completion
+LD M15.0
+LD M5.1
+CTU C0, VW90
+Network 208
+// Station 1 clear return
+LD M15.0
+R M11.0, 1
+Network 209
+// Station 1 reconcile reservations
+LD SM0.1
+O M3.5
+MOVW C0, VW100
+Network 210
+// Station 1 no more capacity
+LD SM0.0
+AW>= VW100, VW90
+= M16.0
+Network 211
+// Box 2 replaced - clear full counter only
+LD C1
+A M3.5
+= M5.2
+Network 212
+// Station 2 confirmed home after advance
+LD M11.1
+A V23.1
+AN V22.1
+A M4.2
+= M15.1
+Network 213
+// Station 2 count completion
+LD M15.1
+LD M5.2
+CTU C1, VW90
+Network 214
+// Station 2 clear return
+LD M15.1
+R M11.1, 1
+Network 215
+// Station 2 reconcile reservations
+LD SM0.1
+O M3.5
+MOVW C1, VW102
+Network 216
+// Station 2 no more capacity
+LD SM0.0
+AW>= VW102, VW90
+= M16.1
+Network 217
+// Box 3 replaced - clear full counter only
+LD C2
+A M3.5
+= M5.3
+Network 218
+// Station 3 confirmed home after advance
+LD M11.2
+A V23.2
+AN V22.2
+A M4.2
+= M15.2
+Network 219
+// Station 3 count completion
+LD M15.2
+LD M5.3
+CTU C2, VW90
+Network 220
+// Station 3 clear return
+LD M15.2
+R M11.2, 1
+Network 221
+// Station 3 reconcile reservations
+LD SM0.1
+O M3.5
+MOVW C2, VW104
+Network 222
+// Station 3 no more capacity
+LD SM0.0
+AW>= VW104, VW90
+= M16.2
+Network 223
+// Box 4 replaced - clear full counter only
+LD C3
+A M3.5
+= M5.4
+Network 224
+// Station 4 confirmed home after advance
+LD M11.3
+A V23.3
+AN V22.3
+A M4.2
+= M15.3
+Network 225
+// Station 4 count completion
+LD M15.3
+LD M5.4
+CTU C3, VW90
+Network 226
+// Station 4 clear return
+LD M15.3
+R M11.3, 1
+Network 227
+// Station 4 reconcile reservations
+LD SM0.1
+O M3.5
+MOVW C3, VW106
+Network 228
+// Station 4 no more capacity
+LD SM0.0
+AW>= VW106, VW90
+= M16.3
+Network 229
+// Box 5 replaced - clear full counter only
+LD C4
+A M3.5
+= M5.5
+Network 230
+// Station 5 confirmed home after advance
+LD M11.4
+A V23.4
+AN V22.4
+A M4.2
+= M15.4
+Network 231
+// Station 5 count completion
+LD M15.4
+LD M5.5
+CTU C4, VW92
+Network 232
+// Station 5 clear return
+LD M15.4
+R M11.4, 1
+Network 233
+// Station 5 reconcile reservations
+LD SM0.1
+O M3.5
+MOVW C4, VW108
+Network 234
+// Station 5 no more capacity
+LD SM0.0
+AW>= VW108, VW92
+= M16.4
+Network 235
+// Cylinder cycles pending
+LD M1.0
+O M1.1
+O M1.2
+O M1.3
+O M1.4
+O M11.0
+O M11.1
+O M11.2
+O M11.3
+O M11.4
+= M14.3
+Network 236
+// Tracking or returning
+LD M0.1
+O M14.3
+O M12.0
+O M12.1
+O M12.2
+O M12.3
+O M12.4
+O M12.5
+= M14.0
+Network 237
+// Full - drain every reserved item before alarm
+LD C0
+O C1
+O C2
+O C3
+O C4
+AN M14.0
+= M0.4
+Network 238
+// Fault latch - active causes win
+LD M17.0
+AN M14.0
+AN M3.5
+O I0.2
+O M0.3
+O M0.4
+O M3.6
+S M0.2, 1
+Network 239
+// Final run latch
+LD M4.2
+AN M0.2
+= M0.0
+Network 240
+// Automatic enable
+LD M0.0
+AN I1.2
+= M0.5
+Network 241
+// Manual permit
+LD I1.2
+AN I0.4
+A C5
+AN I1.0
+AN M4.5
+AN I0.1
+AN I0.2
+AN I0.3
+AN M0.2
+AN SM0.1
+= M0.6
+Network 242
+// End receive guard after second falling edge
+LD M0.7
+AW>= T37, +6
+ON M0.5
+R M0.1, 1
+Network 243
+// Disarm old result
+LDN M0.1
+R M0.7, 1
+Network 244
+// Clear receive phase on completion or abort
+LDN M0.1
+O M0.7
+R M7.0, 1
+Network 245
+// Clear uncommitted byte outside slot
+LDN M0.1
+MOVB 255, VB11
+Network 246
+// Invalidate old class
+LDN M0.7
+MOVB 255, VB10
+Network 247
+// Previous valid input for low gap check
+LD I1.0
+= M5.0
+Network 248
+// Discard in-flight slots on shutdown
+LDN M0.5
+R M12.0, 6
+Network 249
+// Abort extension on shutdown
+LDN M0.5
+R M1.0, 5
+Network 250
+// Abort retraction on shutdown
+LDN M0.5
+R M11.0, 5
+Network 251
+// Free slot remains
+LDN M12.0
+ON M12.1
+ON M12.2
+ON M12.3
+ON M12.4
+ON M12.5
+= M14.4
+Network 252
+// Capacity held back for reservations
+LD M16.0
+O M16.1
+O M16.2
+O M16.3
+O M16.4
+= M14.6
+Network 253
+// Revoke manual selection outside manual permit
+LDN M0.6
+MOVB 255, VB12
+Network 254
+// Changed bus requires explicit reselection
+LD M0.6
+AB<> MB8, VB12
+MOVB 255, VB12
+Network 255
+// Manual START confirms station with jog released
+LD M0.6
+A M3.0
+AN I1.3
+AB< MB8, 5
+MOVB MB8, VB12
+Network 256
+// Jog 1 - lock choice until released
+LD M3.4
+A M14.5
+AB= VB12, 0
+O M2.0
+A M0.6
+A I1.3
+= M2.0
+Network 257
+// Jog 2 - lock choice until released
+LD M3.4
+A M14.5
+AB= VB12, 1
+O M2.1
+A M0.6
+A I1.3
+= M2.1
+Network 258
+// Jog 3 - lock choice until released
+LD M3.4
+A M14.5
+AB= VB12, 2
+O M2.2
+A M0.6
+A I1.3
+= M2.2
+Network 259
+// Jog 4 - lock choice until released
+LD M3.4
+A M14.5
+AB= VB12, 3
+O M2.3
+A M0.6
+A I1.3
+= M2.3
+Network 260
+// Jog 5 - lock choice until released
+LD M3.4
+A M14.5
+AB= VB12, 4
+O M2.4
+A M0.6
+A I1.3
+= M2.4
+Network 261
+// Belt dwell until all actuators home
+LD M0.5
+A M14.5
+AN M14.3
+AN V13.1
+= Q0.0
+Network 262
+// Permit new part when pitch and capacity allow
+LD Q0.0
+A M14.4
+AN M14.6
+AN M17.0
+AN M0.1
+AN I0.4
+AN I1.0
+A C5
+AW>= VW32, +950
+AW< T37, +1
+= M14.1
+Network 263
+// Cylinder 1 Nailong
+LD M1.0
+O M2.0
+AN I0.1
+AN I0.2
+AN M0.2
+= Q0.1
+Network 264
+// Cylinder 2 Naiwa
+LD M1.1
+O M2.1
+AN I0.1
+AN I0.2
+AN M0.2
+= Q0.2
+Network 265
+// Cylinder 3 Naidan
+LD M1.2
+O M2.2
+AN I0.1
+AN I0.2
+AN M0.2
+= Q0.3
+Network 266
+// Cylinder 4 Naishu
+LD M1.3
+O M2.3
+AN I0.1
+AN I0.2
+AN M0.2
+= Q0.4
+Network 267
+// Cylinder 5 Reject or manual review
+LD M1.4
+O M2.4
+AN I0.1
+AN I0.2
+AN M0.2
+= Q0.5
+Network 268
+// Run indicator
+LD M0.5
+= Q0.6
+Network 269
+// Alarm indicator
+LD M0.2
+= Q0.7
+Network 270
+// QC clear streak on initialization, disable or quality acknowledgement
+LD M17.0
+A M3.5
+O SM0.1
+ON V13.2
+MOVW +0, VW110
+Network 271
+// QC release only by interlocked acknowledgement
+LD M3.5
+R M17.0, 1
+Network 272
+// QC accepted product breaks the streak
+LD M7.2
+AB< VB10, 4
+MOVW +0, VW110
+Network 273
+// QC count one validated review per frame
+LD V13.2
+A M7.2
+AB= VB10, 4
+AW< VW110, +3
++I +1, VW110
+Network 274
+// QC three consecutive reviews inhibit feed and request controlled drain
+LD V13.2
+AW>= VW110, +3
+S M17.0, 1
+END_ORGANIZATION_BLOCK

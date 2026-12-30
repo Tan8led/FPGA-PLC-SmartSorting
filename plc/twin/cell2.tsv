@@ -1,0 +1,66 @@
+AUTO_OK	I0.0	Run permit
+ESTOP	I0.1	E-Stop
+LINK_OK	I0.2	Link healthy
+ENABLE	M0.0	Cell enabled
+LINK_ALM	Q0.7	Link down
+A1_MOVE	V30.0	Drive request
+A1_PATH	V30.1	Route reserved
+A1_FAULT	V30.2	AGV fault
+A1_DOCK	V30.3	at station
+A1_LOAD	V30.4	Load request
+A1_POWER	V30.5	Battery sufficient
+A1_PLUG	V30.6	Charge request
+A1_READY	V30.7	Target ready
+RUN_1	Q0.0	Drive permit
+LIFT_1	Q0.3	Transfer permit
+CHARGE_1	M1.0	Charge permit
+WAIT_1	M2.0	Blocked
+A2_MOVE	V31.0	Drive request
+A2_PATH	V31.1	Route reserved
+A2_FAULT	V31.2	AGV fault
+A2_DOCK	V31.3	at station
+A2_LOAD	V31.4	Load request
+A2_POWER	V31.5	Battery sufficient
+A2_PLUG	V31.6	Charge request
+A2_READY	V31.7	Target ready
+RUN_2	Q0.1	Drive permit
+LIFT_2	Q0.4	Transfer permit
+CHARGE_2	M1.1	Charge permit
+WAIT_2	M2.1	Blocked
+A3_MOVE	V32.0	Drive request
+A3_PATH	V32.1	Route reserved
+A3_FAULT	V32.2	AGV fault
+A3_DOCK	V32.3	at station
+A3_LOAD	V32.4	Load request
+A3_POWER	V32.5	Battery sufficient
+A3_PLUG	V32.6	Charge request
+A3_READY	V32.7	Target ready
+RUN_3	Q0.2	Drive permit
+LIFT_3	Q0.5	Transfer permit
+CHARGE_3	M1.2	Charge permit
+WAIT_3	M2.2	Blocked
+A4_MOVE	V33.0	Drive request
+A4_PATH	V33.1	Route reserved
+A4_FAULT	V33.2	AGV fault
+A4_DOCK	V33.3	at station
+A4_LOAD	V33.4	Load request
+A4_POWER	V33.5	Battery sufficient
+A4_PLUG	V33.6	Charge request
+A4_READY	V33.7	Target ready
+RUN_4	M3.3	Drive permit
+LIFT_4	M4.3	Transfer permit
+CHARGE_4	M1.3	Charge permit
+WAIT_4	M2.3	Blocked
+A5_MOVE	V34.0	Drive request
+A5_PATH	V34.1	Route reserved
+A5_FAULT	V34.2	AGV fault
+A5_DOCK	V34.3	at station
+A5_LOAD	V34.4	Load request
+A5_POWER	V34.5	Battery sufficient
+A5_PLUG	V34.6	Charge request
+A5_READY	V34.7	Target ready
+RUN_5	M3.4	Drive permit
+LIFT_5	M4.4	Transfer permit
+CHARGE_5	M1.4	Charge permit
+WAIT_5	M2.4	Blocked
+TRAFFIC	Q0.6	Waiting for route

@@ -1,0 +1,9 @@
+naiwa_1101
+score[0]=-45591
+score[1]=79092
+score[2]=-35520
+score[3]=-31872
+score[4]=-33762
+inverse=6
+PASS RGB565 top=1 margin=110964 code=1 reject=0 time_ns=13176160
+D:\FPGA_PLC_SmartSorting\fpga\tb\tb_rgb565_sorting.sv:44: $finish called at 13176160000 (1ps)

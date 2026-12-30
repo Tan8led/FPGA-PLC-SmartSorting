@@ -1,0 +1,19 @@
+VCD info: dumpfile D:/FPGA_PLC_SmartSorting/fpga/sim/fpga_sorting_sim.vcd opened for output.
+[PASS] Case 0 | raw_top1=0 | margin=164169 | plc_code=0 | low_conf_reject=0 | plc_valid=1
+Inverse 0 = 7
+[PASS] Case 1 | raw_top1=1 | margin=110964 | plc_code=1 | low_conf_reject=0 | plc_valid=1
+Inverse 1 = 6
+[PASS] Case 2 | raw_top1=2 | margin=152611 | plc_code=2 | low_conf_reject=0 | plc_valid=1
+Inverse 2 = 5
+[PASS] Case 3 | raw_top1=3 | margin=219740 | plc_code=3 | low_conf_reject=0 | plc_valid=1
+Inverse 3 = 4
+[PASS] Case 4 | raw_top1=4 | margin=77811 | plc_code=4 | low_conf_reject=0 | plc_valid=1
+Inverse 4 = 3
+[PASS] Case 5 | raw_top1=1 | margin=8846 | plc_code=4 | low_conf_reject=1 | plc_valid=1
+Inverse 5 = 3
+[INFO] Injecting FPGA heartbeat freeze fault for PLC T38/T39 watchdog test...
+[PASS] Accelerated heartbeat freeze and recovery
+============================================================
+ALL 6 CASES (30 INT32 LOGITS + 6 PLC DECISIONS) BIT-EXACT PASS!
+============================================================
+D:\FPGA_PLC_SmartSorting\fpga\tb\tb_fpga_sorting_system.v:197: $finish called at 82460000 (1ps)

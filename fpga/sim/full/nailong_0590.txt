@@ -1,0 +1,9 @@
+nailong_0590
+score[0]=140506
+score[1]=-56976
+score[2]=-33113
+score[3]=-27913
+score[4]=-23663
+inverse=7
+PASS RGB565 top=0 margin=164169 code=0 reject=0 time_ns=13176160
+D:\FPGA_PLC_SmartSorting\fpga\tb\tb_rgb565_sorting.sv:44: $finish called at 13176160000 (1ps)
