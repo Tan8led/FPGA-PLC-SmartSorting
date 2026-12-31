@@ -1,13 +1,20 @@
 # FPGA-PLC Smart Sorting · 智能工厂双仓物流、六实例视觉分拣与六台 ST20 联合仿真
 
+> **运行演示视频（Demo Video）**：本项目已内置最新版 **Light Studio** 完整联合仿真演示视频（70 秒，`1600×900 · 25 fps`，真实 6 路 Vivado XSim 并行推理 + 6 台西门子 S7-200 SMART ST20 协同运行，含双车进场、双仓 40+40 存取、5 台 AGV 避让、五工位分拣与 **Vision & trace** 追溯展示）。
+> - **查看演示视频文件**：[docs/studio/studio_demo.mp4](docs/studio/studio_demo.mp4)
+> - **直接播放 / 下载 MP4**：[下载或打开 studio_demo.mp4（7.73 MB）](https://github.com/Tan8led/FPGA-PLC-SmartSorting/raw/main/docs/studio/studio_demo.mp4)
+
+[![点击查看智能工厂完整运行演示视频（studio_demo.mp4）](docs/studio/studio_demo_preview.jpg)](docs/studio/studio_demo.mp4)
+
 基于 **Xilinx Vivado 2018.3 XSim (Zynq-7000 INT8 CNN RTL)**、**六台 Siemens S7-200 SMART (CPU ST20) AWL 软扫描控制器** 与 **PySide6 桌面控制台** 的智能工厂视觉分拣与双仓物流联合仿真系统。
 
-> 本仓库仅保留项目完整运行、仿真、PLC/FPGA 工程打开与模型复现所需的核心文件（不含演示视频、过程截图与原始大体积抓取素材）。953 张测试/演示图片已做精度保持压缩（148.89 MB → 11.27 MB），经校验在全部 937 张基准样本上 **Top-1 与工位决策保持 937/937（100%）完全一致**（Top-1 准确率 814/937）。
+> 本仓库除内置完整运行演示视频 [docs/studio/studio_demo.mp4](docs/studio/studio_demo.mp4) 外，仅保留项目完整运行、仿真、PLC/FPGA 工程打开与模型复现所需的核心文件（不含冗余过程截图与原始大体积抓取素材）。953 张测试/演示图片已做精度保持压缩（148.89 MB → 11.27 MB），经校验在全部 937 张基准样本上 **Top-1 与工位决策保持 937/937（100%）完全一致**（Top-1 准确率 814/937）。
 
 ## 目录结构
 
 | 路径 | 说明 |
 | --- | --- |
+| [docs/studio/](docs/studio/) | 最新版 Light Studio 完整运行演示视频（[studio_demo.mp4](docs/studio/studio_demo.mp4)）与预览图 |
 | [hmi/](hmi/) | PySide6 工厂控制台（`vivado_line.py`、`twin_hmi.py`、`studio.py`）、6 路 XSim 进程池（`xsim_pool.py`）、ST20 AWL 解释器（`plc_st20_engine.py`）与双仓物流模型（`twin.py`） |
 | [fpga/](fpga/) | V4 INT8 CNN 与 PLC 桥接 RTL（`fpga/parallel/`、`fpga/rtl/`）、Testbench（`fpga/tb/`）及 Vivado 2018.3 工程（`fpga/vivado/parallel_fast/line_fast.xpr`） |
 | [plc/](plc/) | 6 台 ST20 PLC 的 AWL 源码、符号表与 STEP 7-MicroWIN SMART 工程（[plc/twin/](plc/twin/)），含 I/O 分配说明 [IO_Assignment_ST20.md](plc/IO_Assignment_ST20.md) |
